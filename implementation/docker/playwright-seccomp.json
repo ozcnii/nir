@@ -410,7 +410,7 @@
 				"ptrace"
 			],
 			"action": "SCMP_ACT_ALLOW",
-			"args": null,
+			"args": [],
 			"comment": "",
 			"includes": {
 				"minKernel": "4.8"
