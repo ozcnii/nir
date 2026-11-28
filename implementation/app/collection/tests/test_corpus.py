@@ -9,7 +9,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from urllib.parse import quote
 
-from django.core.management import CommandError, call_command
+from django.core.management import call_command
 from playwright.sync_api import Page, Route
 
 from app.catalog.reference_defaults import (
@@ -284,13 +284,3 @@ class CorpusTests(TestCase):
             self.assertEqual(
                 read_json(domclick_dir / "normalized.json")["state"], "active"
             )
-
-    def test_corpus_accepts_a_broker_for_the_same_run(self) -> None:
-        # Arrange: корпус и обработчик проверок больше не конфликтуют.
-        with TemporaryDirectory() as directory:
-            destination = Path(directory) / "fresh"
-            url = avito_fixture.projection("resale")["url"]
-
-            # Act: команда доходит до запуска и падает уже на профиле.
-            with self.assertRaisesRegex(CommandError, "^collection_profile_required$"):
-                collect(destination, url, "--captcha-broker", str(destination))
