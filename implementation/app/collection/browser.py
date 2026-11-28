@@ -49,6 +49,7 @@ _CHALLENGE_DOCUMENT = r"""() => {
     if (document.readyState !== "complete") return null;
     const text = `${document.title || ""}\n${(document.body?.innerText || "").slice(0, 4000)}`;
     if (document.querySelector('#js-challenge-loader')) return 'js-challenge-loader';
+    if (document.querySelector('[data-captcha]')) return 'data-captcha';
     if (document.querySelector('iframe[src*="geetest"], script[src*="geetest"], [class*="geetest_"]')) return 'geetest';
     if (document.querySelector('script[src*="servicepipe"]') && /\/xpvnsulc\//.test(location.pathname)) return '/xpvnsulc/';
     if (/\/xpvnsulc\//.test(location.pathname)) return '/xpvnsulc/';
@@ -611,7 +612,11 @@ def _read_page[Result](
                     # Без решателя обновление не снимает проверку, а только
                     # добавляет лишнюю навигацию. Оставляем одну попытку и
                     # сообщаем source_captcha.
-                    if solver is not None and attempt + 1 < CLICK_ATTEMPTS:
+                    if (
+                        solver is not None
+                        and not bool(getattr(solver, "handover", False))
+                        and attempt + 1 < CLICK_ATTEMPTS
+                    ):
                         _human_reload(page)
                     continue
                 # CAPTCHA-NEXT-STAGE: the continue button opens the next stage
@@ -631,8 +636,8 @@ def _read_page[Result](
                 _human_reload(page)
         if _challenge_gone(page, CHALLENGE_SELF_RESOLVE_S):
             return True
-        if not clicked_any and not continue_clicked:
-            # Кнопки так и не было: модели на такой странице нечего измерять.
+        if not clicked_any and not continue_clicked and solver is None:
+            # Без кнопки и без решателя модели нечего измерять.
             return False
         if broker_rounds >= CAPTCHA_ROUNDS or solver is None:
             return False

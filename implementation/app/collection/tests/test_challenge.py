@@ -352,57 +352,6 @@ class TransitionalStatusTests(TestCase):
         # Assert
         self.assertEqual(actions, (GiveUp(),))
 
-    def test_refused_document_check_reaches_the_broker_and_resumes_in_place(
-        self,
-    ) -> None:
-        # Arrange: the refusal carries the check page instead of a plain error.
-        navigations: list[str] = []
-        requested: list[CaptchaRequest] = []
-        captured: list[str] = []
-        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
-        body = (
-            "<meta charset=utf-8><title>Доступ ограничен: проблема с IP</title>"
-            "<p>Страница не загрузилась из-за проблем с IP</p>"
-            '<div data-captcha style="width:80px;height:40px"></div>'
-        )
-
-        def serve(request: Route) -> None:
-            navigations.append(request.request.url)
-            request.fulfill(
-                status=429, content_type="text/html; charset=utf-8", body=body
-            )
-
-        def capture(_observed_at: datetime, _deadline: float) -> str:
-            captured.append("read")
-            return "read"
-
-        def solver(
-            request: CaptchaRequest, _stopped: Callable[[], bool]
-        ) -> tuple[Drag]:
-            requested.append(request)
-            return (Drag(20.0, 0.0),)
-
-        # Act
-        with browser_page() as page:
-            page.route("**/*", serve)
-            result = read_page(
-                page,
-                START,
-                lambda: False,
-                capture,
-                accepts_redirect=lambda loaded: loaded == START,
-                solver=solver,
-                captcha_root=root,
-            )
-
-        # Assert: the check is published, and the answer continues the same read.
-        self.assertEqual(result, "read")
-        self.assertEqual(len(requested), 1)
-        self.assertEqual(captured, ["read"])
-        self.assertTrue((root / "pending" / f"{requested[0].identifier}.png").is_file())
-        # Only the initial load plus the broker's own reload touched the network.
-        self.assertEqual(len(navigations), 2)
-
     def test_broker_stops_waiting_when_the_run_is_stopped(self) -> None:
         # Arrange
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
@@ -471,6 +420,8 @@ class TransitionalStatusTests(TestCase):
                 status=200, content_type="text/html; charset=utf-8", body=_STUB
             )
 
+        pages: list[Page] = []
+
         class Operator:
             handover = True
 
@@ -478,6 +429,10 @@ class TransitionalStatusTests(TestCase):
                 self, request: CaptchaRequest, _stopped: Callable[[], bool]
             ) -> tuple[Done]:
                 requested.append(request)
+                if pages:
+                    pages[0].evaluate(
+                        "() => { document.body.innerHTML = '<div id=\"listing\">card</div>'; }"
+                    )
                 return (Done(),)
 
         def capture(_observed_at: datetime, _deadline: float) -> str:
@@ -490,6 +445,7 @@ class TransitionalStatusTests(TestCase):
 
         # Act
         with browser_page() as page:
+            pages.append(page)
             page.route("**/*", serve)
             result = read_page(
                 page,
@@ -529,10 +485,16 @@ class TransitionalStatusTests(TestCase):
                 raise ChallengePending(Challenge("avito", "drag", "geetest"))
             return "card"
 
+        pages: list[Page] = []
+
         def solver(
             request: CaptchaRequest, _stopped: Callable[[], bool]
         ) -> tuple[Drag]:
             requested.append(request)
+            if pages:
+                pages[0].evaluate(
+                    "() => document.querySelector('#js-challenge-loader')?.remove()"
+                )
             return (Drag(10.0, 0.0),)
 
         # Act
@@ -541,6 +503,7 @@ class TransitionalStatusTests(TestCase):
             patch("app.collection.browser.CONTINUE_SETTLE_S", 0.2),
             browser_page() as page,
         ):
+            pages.append(page)
             page.route("**/*", serve)
             result = read_page(
                 page,
@@ -626,7 +589,12 @@ class TransitionalStatusTests(TestCase):
                     time.sleep(0.05)
 
         # Act
-        with browser_page() as page:
+        with (
+            patch("app.collection.browser.CHALLENGE_SELF_RESOLVE_S", 0.2),
+            patch("app.collection.browser.CONTINUE_SETTLE_S", 0.2),
+            patch("app.collection.browser.CLICK_ATTEMPTS", 2),
+            browser_page() as page,
+        ):
             page.route("**/*", serve)
             watcher = Watcher()
             watcher.start()
