@@ -23,7 +23,39 @@ class Corpus:
         return self.directory / source / quote(key, safe="")
 
     def contains(self, source: str, key: str) -> bool:
-        return self._path(source, key).is_dir()
+        destination = self._path(source, key)
+        if not destination.exists() and not destination.is_symlink():
+            return False
+        files = (destination / "raw.json", destination / "normalized.json")
+        if (
+            destination.is_symlink()
+            or not destination.is_dir()
+            or any(not path.is_file() or path.is_symlink() for path in files)
+        ):
+            raise OSError(errno.EINVAL, "incomplete_corpus_snapshot", str(destination))
+        try:
+            raw, normalized = (
+                json.loads(path.read_text(encoding="utf-8")) for path in files
+            )
+        except (UnicodeError, ValueError) as error:
+            raise OSError(
+                errno.EINVAL, "invalid_corpus_snapshot", str(destination)
+            ) from error
+        if (
+            not isinstance(raw, dict)
+            or not isinstance(normalized, dict)
+            or raw.get("version") != 1
+            or normalized.get("state") not in ("active", "rejected")
+            or raw.get("source_code") != source
+            or raw.get("external_id") != key
+            or any(
+                not isinstance(raw.get(field), str)
+                or raw[field] != normalized.get(field)
+                for field in ("source_code", "external_id", "observed_at", "url")
+            )
+        ):
+            raise OSError(errno.EINVAL, "invalid_corpus_snapshot", str(destination))
+        return True
 
     def save(
         self,
@@ -43,7 +75,7 @@ class Corpus:
         source = observation.key["source_code"]
         key = observation.key["external_id"]
         destination = self._path(source, key)
-        if destination.is_dir():
+        if self.contains(source, key):
             return
         identity = {
             **observation.key,
@@ -80,10 +112,10 @@ class Corpus:
             try:
                 pending.rename(destination)
             except OSError as error:
-                if (
-                    error.errno not in (errno.EEXIST, errno.ENOTEMPTY)
-                    or not destination.is_dir()
-                ):
+                if error.errno not in (
+                    errno.EEXIST,
+                    errno.ENOTEMPTY,
+                ) or not self.contains(source, key):
                     raise
             else:
                 self.saved += 1

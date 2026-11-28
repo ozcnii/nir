@@ -305,6 +305,7 @@ def collect_corpus(
                 captcha_root,
                 pace,
                 corpus=corpus,
+                max_cards=max_cards,
             )
             results[source]["saved"] = corpus.saved - before
 
@@ -350,6 +351,16 @@ def _collect_source(
     stage = "listing"
     card_limit = max_cards if max_cards is not None else pace.max_cards
 
+    def check_limit() -> None:
+        count = cards_read if corpus is not None else len(seen_keys)
+        if card_limit is not None and count >= card_limit:
+            reason = (
+                "card_limit_reached"
+                if corpus is None and max_cards is not None
+                else "stopped_by_limit"
+            )
+            raise CollectionError(reason)
+
     def skip(key: str, reason: str) -> None:
         issues_by_stage[stage][reason] += 1
         skipped[key] = reason
@@ -367,18 +378,16 @@ def _collect_source(
         check_stop(stopped)
         if key in seen_keys:
             return
-        seen_keys.add(key)
         if corpus is not None and corpus.contains(source, key):
+            seen_keys.add(key)
             results["already_saved"] += 1
             return
+        if not recheck:
+            check_limit()
+        seen_keys.add(key)
         if card_key(url) != key:
             skip(key, "unknown_card_identity")
             return
-        # The sampling limit bounds the listing walk. The removal recheck reads
-        # a previously known set and stays paced but is not cut, or a known card
-        # beyond the limit would never confirm that it was taken down.
-        if not recheck and card_limit is not None and cards_read >= card_limit:
-            raise CollectionError("stopped_by_limit")
         if captured is None:
             wait_between(pace.card_pause, stopped)
         cards_read += 1
@@ -438,6 +447,7 @@ def _collect_source(
     page_count = 0
     try:
         for direction in routes:
+            check_limit()
             page_limit = None if pace.max_pages is None else pace.max_pages - page_count
             if page_limit is not None and page_limit <= 0:
                 listing_complete = False
@@ -471,12 +481,7 @@ def _collect_source(
                     ):
                         parent = None
                     stage = "group"
-                    if (
-                        corpus is not None
-                        and card_limit is not None
-                        and cards_read >= card_limit
-                    ):
-                        raise CollectionError("stopped_by_limit")
+                    check_limit()
                     try:
                         group, captured = _read_group(
                             direction,
@@ -495,6 +500,7 @@ def _collect_source(
                             issues_by_stage[stage][str(error)] += 1
                         else:
                             seen_keys.add(parent)
+                            cards_read += 1
                             skip(parent, str(error))
                         continue
                     if group.incomplete:
@@ -508,6 +514,8 @@ def _collect_source(
                 stage = "card"
                 for key, url in page.urls.items():
                     visit(key, url, page.quotes.get(key), observe=observe)
+                if corpus is None or page.next_url or page.next_control:
+                    check_limit()
                 stage = "listing"
 
         if listing_complete and card_limit is None:

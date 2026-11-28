@@ -21,6 +21,7 @@ from app.collection.browser import browser_page
 from app.collection.collectors import avito, domclick
 from app.collection.collectors.cian_search import route_for
 from app.collection.collectors.domclick_search import routes_for
+from app.collection.corpus import Corpus
 from app.collection.tests import avito_fixture, domclick_fixture
 from app.collection.tests.cian_fixture import projection, projection_html
 from app.collection.tests.test_cian_search import script
@@ -154,7 +155,8 @@ class CorpusTests(TestCase):
             second = corpus / "cian" / second_id
 
             # Act
-            first_run = collect(corpus, *scope)
+            with patch.dict(os.environ, {"COLLECTION_MAX_CARDS": "2"}):
+                first_run = collect(corpus, *scope, "--max-cards", "1")
             original = first.read_text()
             reads_after_limit = [url for url in visits if url != route.start]
             resumed = collect(corpus, *scope)
@@ -167,6 +169,7 @@ class CorpusTests(TestCase):
                 [first_url, second_url, foreign_url],
             )
             self.assertEqual(first_run["issues"], {"stopped_by_limit": 1})
+            self.assertEqual(first_run["unique_cards"], 1)
             self.assertEqual(
                 [first_run["saved"], resumed["saved"], repeated["saved"]], [1, 1, 0]
             )
@@ -284,3 +287,46 @@ class CorpusTests(TestCase):
             self.assertEqual(
                 read_json(domclick_dir / "normalized.json")["state"], "active"
             )
+
+    def test_incomplete_snapshot_is_not_counted_as_saved(self) -> None:
+        with TemporaryDirectory() as directory:
+            corpus = Corpus(Path(directory))
+            card = Path(directory) / "cian" / "123"
+            card.mkdir(parents=True)
+            original = card / "raw.json"
+            original.write_text("original observation")
+
+            with self.assertRaisesRegex(OSError, "incomplete_corpus_snapshot"):
+                corpus.contains("cian", "123")
+
+            self.assertEqual(original.read_text(), "original observation")
+            self.assertFalse((card / "normalized.json").exists())
+            self.assertEqual(corpus.saved, 0)
+
+    def test_inconsistent_snapshot_is_not_counted_as_saved(self) -> None:
+        with TemporaryDirectory() as directory:
+            corpus = Corpus(Path(directory))
+            card = Path(directory) / "cian" / "123"
+            card.mkdir(parents=True)
+            identity = {
+                "source_code": "cian",
+                "external_id": "123",
+                "observed_at": "2026-01-01T00:00:00+00:00",
+                "url": "https://example.test/123",
+            }
+            raw = card / "raw.json"
+            original = json.dumps({**identity, "version": 1})
+            raw.write_text(original)
+            normalized = card / "normalized.json"
+            normalized.write_text(json.dumps({**identity, "state": "active"}))
+            self.assertTrue(corpus.contains("cian", "123"))
+            for broken in (
+                "not json",
+                json.dumps({**identity, "external_id": "456", "state": "active"}),
+            ):
+                with self.subTest(broken=broken):
+                    normalized.write_text(broken)
+                    with self.assertRaisesRegex(OSError, "invalid_corpus_snapshot"):
+                        corpus.contains("cian", "123")
+                    self.assertEqual(raw.read_text(), original)
+                    self.assertEqual(normalized.read_text(), broken)
