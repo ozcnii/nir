@@ -162,6 +162,29 @@ docker compose run --rm app python -m app.manage collect \
 При достижении лимита команда указывает `card_limit_reached`. В прогонах
 с лимитом отдельная перепроверка сохранённых объявлений вне выдачи пропускается.
 
+### Автоматическое решение капчи
+
+Если площадка показывает проверку вместо страницы, сбор может запустить
+решатель `pi`. Нужны `COLLECTION_PROFILE`, `CAPTCHA_MODEL` с поддержкой
+изображений и каталог брокера:
+
+```sh
+export COLLECTION_PROFILE=nir-verify
+export CAPTCHA_MODEL=openai-codex/gpt-6-luna
+export CAPTCHA_TIMEOUT=480
+export COLLECTION_MAX_CARDS=250
+
+docker compose run --rm \
+  -e COLLECTION_MAX_CARDS -e COLLECTION_PROFILE \
+  -e CAPTCHA_MODEL -e CAPTCHA_TIMEOUT \
+  app python -m app.manage collect \
+  --source domclick --region 68 --property-type apartment --deal sale \
+  --captcha-broker ./broker --captcha-agent --captcha-wait 300
+```
+
+Для Авито используется `opencode-go/deepseek-v4.1-flash` и
+`--captcha-wait 520`. Подробнее — [tools/README.md](tools/README.md).
+
 Подтверждённый областной поиск продажи квартир охватывает несколько
 сегментов. Отдельный обход по `--segment` требует подтверждения фактически
 применённого фильтра площадки. Если хотя бы одно сочетание не поддерживается, команда возвращает

@@ -13,6 +13,7 @@ export POSTGRES_PASSWORD="$(openssl rand -hex 24)"
 export DB_APP_PASSWORD="$(openssl rand -hex 24)"
 export DB_MIGRATOR_PASSWORD="$(openssl rand -hex 24)"
 export DJANGO_SECRET_KEY="$(openssl rand -hex 32)"
+export COLLECTION_PROFILE=acceptance
 export NIR_PG_FIXTURE_TOKEN="$(openssl rand -hex 24)"
 
 project_label="com.docker.compose.project=$COMPOSE_PROJECT_NAME"
@@ -59,7 +60,7 @@ docker compose up --wait app
 curl --fail --silent --show-error --max-time 5 \
     "http://$(docker compose port app 8000)/admin/login/" >/dev/null
 docker compose run --rm --no-deps -T -e POSTGRES_PASSWORD \
-    -e DJANGO_SETTINGS_MODULE=app.config.settings_test app sh -ec '
+    -e COLLECTION_PROFILE -e DJANGO_SETTINGS_MODULE=app.config.settings_test app sh -ec '
     python -m app.manage check
     python -m app.manage makemigrations --check --dry-run
     python -m app.manage test

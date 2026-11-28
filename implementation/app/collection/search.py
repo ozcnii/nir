@@ -6,6 +6,8 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import ExitStack, contextmanager
 from dataclasses import dataclass
 from datetime import datetime
+from functools import partial
+from pathlib import Path
 
 from playwright.sync_api import Page
 
@@ -17,21 +19,30 @@ from app.catalog.reference_defaults import ROOM_TYPE_ID
 from app.catalog.references import source_enabled
 from app.collection.browser import (
     CollectionError,
+    CollectionPace,
     browser_page,
     check_stop,
+    collection_pace,
     read_page,
+    wait_between,
+    warm_profile,
     without_media,
 )
+from app.collection.captcha import Solver
 from app.collection.collectors import (
+    avito,
+    avito_search,
     cian,
     cian_room_search,
     cian_search,
     domclick,
     domclick_search,
 )
+from app.collection.corpus import Corpus
 from app.collection.domclick_normalization import DailyListingQuote
 from app.collection.listing_page import SearchPage
 from app.collection.normalization import RejectedCard
+from app.collection.observations import Observe
 from app.collection.one_card import capture_card, read_card
 
 _SOURCE_BLOCKS = {
@@ -42,10 +53,6 @@ _SOURCE_BLOCKS = {
     "source_captcha",
     "unknown_listing_format",
 }
-
-
-class _CardLimitReached(Exception):
-    pass
 
 
 @dataclass(frozen=True)
@@ -59,7 +66,12 @@ class Direction:
     advance: (
         Callable[[Page, int, str, float, Callable[[], bool]], SearchPage] | None
     ) = None
-    pages: Callable[[Page, Callable[[], bool]], Iterator[SearchPage]] | None = None
+    pages: (
+        Callable[
+            [Page, CollectionPace, int | None, Callable[[], bool]], Iterator[SearchPage]
+        ]
+        | None
+    ) = None
 
 
 def _directions(
@@ -84,12 +96,29 @@ def _directions(
                         page, route, deadline, group_url=address
                     ),
                     pages=(
-                        lambda page, stopped: cian_room_search.walk(
-                            page, route, stopped
+                        lambda page, pace, limit, stopped: cian_room_search.walk(
+                            page, route, stopped, pace, limit
                         )
                     )
                     if deal == "day_rent" and property_type_id == ROOM_TYPE_ID
                     else None,
+                ),
+            )
+    if source == "avito":
+        avito_route = avito_search.route_for(region_id, deal, property_type_id, segment)
+        if avito_route is not None:
+            return (
+                Direction(
+                    source,
+                    avito_route.start,
+                    avito_route.permits_next,
+                    avito.card_key,
+                    lambda page, deadline, previous: avito_search.read_page(
+                        page, avito_route, deadline, previous_page=previous
+                    ),
+                    lambda page, deadline, address: avito_search.read_page(
+                        page, avito_route, deadline
+                    ),
                 ),
             )
     if source == "domclick":
@@ -143,10 +172,13 @@ def collect_search(
     stopped: Callable[[], bool],
     *,
     segment: Market | None = None,
+    solver: Solver | None = None,
+    captcha_root: Path | None = None,
     max_cards: int | None = None,
 ) -> dict[str, object]:
     if not sources:
         raise CollectionError("collection_scope_required")
+    pace = collection_pace()
     directions = {
         source: _directions(source, region_id, property_type_id, deal, segment)
         for source in dict.fromkeys(sources)
@@ -187,6 +219,7 @@ def collect_search(
             results = {}
             for source, routes in directions.items():
                 check_stop(stopped)
+                warm_profile(listing, routes[0].start, stopped)
                 results[source] = _collect_source(
                     routes,
                     listing,
@@ -196,6 +229,9 @@ def collect_search(
                     stopped,
                     store,
                     in_scope,
+                    solver,
+                    captcha_root,
+                    pace,
                     max_cards=max_cards,
                 )
 
@@ -219,6 +255,74 @@ def collect_search(
     }
 
 
+def collect_corpus(
+    directory: Path,
+    sources: Sequence[str],
+    region_id: int,
+    property_type_id: int,
+    deal: Deal,
+    stopped: Callable[[], bool],
+    *,
+    segment: Market | None = None,
+    solver: Solver | None = None,
+    captcha_root: Path | None = None,
+    max_cards: int | None = None,
+) -> dict[str, object]:
+    directions = {
+        source: _directions(source, region_id, property_type_id, deal, segment)
+        for source in dict.fromkeys(sources)
+    }
+    pace = collection_pace()
+    corpus = Corpus(directory)
+    check_stop(stopped)
+
+    def in_scope(snapshot: Snapshot) -> bool:
+        return snapshot["state"] == "active" and (
+            snapshot["region_id"] == region_id
+            and snapshot["property_type_id"] == property_type_id
+            and snapshot["deal_type"] == deal
+            and (segment is None or snapshot["market_segment"] == segment)
+        )
+
+    results = {}
+    with browser_page() as listing:
+        listing.route("**/*", without_media)
+        card = listing.context.new_page()
+        card.route("**/*", without_media)
+        for source, routes in directions.items():
+            check_stop(stopped)
+            before = corpus.saved
+            results[source] = _collect_source(
+                routes,
+                listing,
+                card,
+                {},
+                deal,
+                stopped,
+                lambda _: SnapshotResult("created"),
+                in_scope,
+                solver,
+                captcha_root,
+                pace,
+                corpus=corpus,
+            )
+            results[source]["saved"] = corpus.saved - before
+
+    if len(results) == 1:
+        source, result = next(iter(results.items()))
+        return {**result, "source": source, "directory": str(directory)}
+    return {
+        "outcome": (
+            "completed"
+            if all(row["outcome"] == "completed" for row in results.values())
+            else "partial"
+        ),
+        "sources": results,
+        "saved": corpus.saved,
+        "directory": str(directory),
+    }
+
+
 def _collect_source(
     routes: tuple[Direction, ...],
     listing: Page,
@@ -228,21 +332,23 @@ def _collect_source(
     stopped: Callable[[], bool],
     store: Callable[[Snapshot], SnapshotResult],
     in_scope: Callable[[Snapshot], bool],
+    solver: Solver | None,
+    captcha_root: Path | None,
+    pace: CollectionPace,
     *,
-    max_cards: int | None,
+    corpus: Corpus | None = None,
+    max_cards: int | None = None,
 ) -> dict[str, object]:
     results: Counter[str] = Counter()
     issues_by_stage: dict[str, Counter[str]] = defaultdict(Counter)
     skipped: dict[str, str] = {}
     seen_keys: set[str] = set()
     seen_groups: set[str] = set()
+    cards_read = 0
     source = routes[0].source
     card_key = routes[0].card_key
     stage = "listing"
-
-    def check_limit() -> None:
-        if max_cards is not None and len(seen_keys) >= max_cards:
-            raise _CardLimitReached
+    card_limit = max_cards if max_cards is not None else pace.max_cards
 
     def skip(key: str, reason: str) -> None:
         issues_by_stage[stage][reason] += 1
@@ -254,15 +360,28 @@ def _collect_source(
         quote: DailyListingQuote | None = None,
         *,
         captured: Snapshot | SnapshotResult | None = None,
+        recheck: bool = False,
+        observe: Observe | None = None,
     ) -> None:
+        nonlocal cards_read
         check_stop(stopped)
         if key in seen_keys:
             return
-        check_limit()
         seen_keys.add(key)
+        if corpus is not None and corpus.contains(source, key):
+            results["already_saved"] += 1
+            return
         if card_key(url) != key:
             skip(key, "unknown_card_identity")
             return
+        # The sampling limit bounds the listing walk. The removal recheck reads
+        # a previously known set and stays paced but is not cut, or a known card
+        # beyond the limit would never confirm that it was taken down.
+        if not recheck and card_limit is not None and cards_read >= card_limit:
+            raise CollectionError("stopped_by_limit")
+        if captured is None:
+            wait_between(pace.card_pause, stopped)
+        cards_read += 1
         try:
             snapshot = (
                 captured
@@ -274,6 +393,9 @@ def _collect_source(
                     stopped,
                     deal if key in known else None,
                     quote=quote,
+                    solver=solver,
+                    captcha_root=captcha_root,
+                    observe=observe,
                 )
             )
         except CollectionError as error:
@@ -316,20 +438,45 @@ def _collect_source(
     page_count = 0
     try:
         for direction in routes:
-            for page in _walk_route(direction, listing, stopped):
+            page_limit = None if pace.max_pages is None else pace.max_pages - page_count
+            if page_limit is not None and page_limit <= 0:
+                listing_complete = False
+                issues_by_stage[stage]["stopped_by_limit"] += 1
+                break
+            for page in _walk_route(
+                direction, listing, stopped, solver, captcha_root, pace, page_limit
+            ):
                 page_count += 1
+                observe = (
+                    partial(
+                        corpus.save, route=direction.start, page=page, in_scope=in_scope
+                    )
+                    if corpus is not None
+                    else None
+                )
                 if page.incomplete:
                     listing_complete = False
                     issues_by_stage[stage].update(page.incomplete)
                 for group_url in page.group_urls:
                     if group_url in seen_groups:
                         continue
-                    check_limit()
                     seen_groups.add(group_url)
                     parent = card_key(group_url)
                     if parent in seen_keys or parent not in page.urls:
                         parent = None
+                    if (
+                        corpus is not None
+                        and parent is not None
+                        and corpus.contains(source, parent)
+                    ):
+                        parent = None
                     stage = "group"
+                    if (
+                        corpus is not None
+                        and card_limit is not None
+                        and cards_read >= card_limit
+                    ):
+                        raise CollectionError("stopped_by_limit")
                     try:
                         group, captured = _read_group(
                             direction,
@@ -338,6 +485,7 @@ def _collect_source(
                             stopped,
                             capture_parent=parent is not None,
                             removed_deal=deal if parent in known else None,
+                            observe=observe,
                         )
                     except CollectionError as error:
                         if str(error) in _SOURCE_BLOCKS:
@@ -356,23 +504,19 @@ def _collect_source(
                         visit(parent, group_url, captured=captured)
                     stage = "card"
                     for key, url in group.urls.items():
-                        visit(key, url, group.quotes.get(key))
+                        visit(key, url, group.quotes.get(key), observe=observe)
                 stage = "card"
                 for key, url in page.urls.items():
-                    visit(key, url, page.quotes.get(key))
-                check_limit()
+                    visit(key, url, page.quotes.get(key), observe=observe)
                 stage = "listing"
 
-        if listing_complete and max_cards is None:
+        if listing_complete and card_limit is None:
             stage = "known_card"
             for key, url in known.items():
-                visit(key, url)
+                visit(key, url, recheck=True)
     except CollectionError as error:
         listing_complete = False
         issues_by_stage[stage][str(error)] += 1
-    except _CardLimitReached:
-        listing_complete = False
-        issues_by_stage[stage]["card_limit_reached"] += 1
 
     issues = sum(issues_by_stage.values(), Counter[str]())
     return {
@@ -395,6 +539,7 @@ def _read_group(
     *,
     capture_parent: bool,
     removed_deal: Deal | None,
+    observe: Observe | None = None,
 ) -> tuple[SearchPage, Snapshot | SnapshotResult | None]:
     def capture(
         observed_at: datetime, deadline: float
@@ -404,7 +549,13 @@ def _read_group(
             return group, None
         try:
             parent = capture_card(
-                card, url, direction.source, observed_at, deadline, removed_deal
+                card,
+                url,
+                direction.source,
+                observed_at,
+                deadline,
+                removed_deal,
+                observe=observe,
             )
         except RejectedCard as error:
             if str(error) in _SOURCE_BLOCKS:
@@ -422,10 +573,16 @@ def _read_group(
 
 
 def _walk_route(
-    direction: Direction, listing: Page, stopped: Callable[[], bool]
+    direction: Direction,
+    listing: Page,
+    stopped: Callable[[], bool],
+    solver: Solver | None,
+    captcha_root: Path | None,
+    pace: CollectionPace,
+    page_limit: int | None,
 ) -> Iterator[SearchPage]:
     if direction.pages is not None:
-        yield from direction.pages(listing, stopped)
+        yield from direction.pages(listing, pace, page_limit, stopped)
         return
 
     seen_urls: set[str] = set()
@@ -449,6 +606,7 @@ def _walk_route(
             listing, previous_page, next_control, deadline, stopped
         )
 
+    count = 0
     while next_url is not None or next_control is not None:
         check_stop(stopped)
         address = next_url if next_url is not None else listing.url
@@ -466,6 +624,8 @@ def _walk_route(
             ),
             next_control=next_control,
             advance=advance if direction.advance is not None and next_control else None,
+            solver=solver,
+            captcha_root=captcha_root,
         )
         if previous_page is not None and page.number <= previous_page:
             raise CollectionError("pagination_cycle")
@@ -476,4 +636,10 @@ def _walk_route(
         filters = page.filters
         next_url, next_control = page.next_url, page.next_control
         previous_page = page.number
+        count += 1
         yield page
+        if next_url is None and next_control is None:
+            return
+        if page_limit is not None and count >= page_limit:
+            raise CollectionError("stopped_by_limit")
+        wait_between(pace.page_pause, stopped)
