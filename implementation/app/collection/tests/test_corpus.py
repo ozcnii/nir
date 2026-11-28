@@ -289,6 +289,7 @@ class CorpusTests(TestCase):
             )
 
     def test_incomplete_snapshot_is_not_counted_as_saved(self) -> None:
+        # Arrange
         with TemporaryDirectory() as directory:
             corpus = Corpus(Path(directory))
             card = Path(directory) / "cian" / "123"
@@ -296,6 +297,7 @@ class CorpusTests(TestCase):
             original = card / "raw.json"
             original.write_text("original observation")
 
+            # Act / Assert
             with self.assertRaisesRegex(OSError, "incomplete_corpus_snapshot"):
                 corpus.contains("cian", "123")
 
@@ -304,6 +306,7 @@ class CorpusTests(TestCase):
             self.assertEqual(corpus.saved, 0)
 
     def test_inconsistent_snapshot_is_not_counted_as_saved(self) -> None:
+        # Arrange
         with TemporaryDirectory() as directory:
             corpus = Corpus(Path(directory))
             card = Path(directory) / "cian" / "123"
@@ -319,6 +322,7 @@ class CorpusTests(TestCase):
             raw.write_text(original)
             normalized = card / "normalized.json"
             normalized.write_text(json.dumps({**identity, "state": "active"}))
+            # Act / Assert: the intact pair is recognized.
             self.assertTrue(corpus.contains("cian", "123"))
             for broken in (
                 "not json",
@@ -326,6 +330,7 @@ class CorpusTests(TestCase):
             ):
                 with self.subTest(broken=broken):
                     normalized.write_text(broken)
+                    # Act / Assert: never overwrite corrupt evidence.
                     with self.assertRaisesRegex(OSError, "invalid_corpus_snapshot"):
                         corpus.contains("cian", "123")
                     self.assertEqual(raw.read_text(), original)
