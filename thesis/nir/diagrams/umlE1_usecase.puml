@@ -1,0 +1,41 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam dpi 300
+skinparam ArrowColor black
+skinparam LineColor black
+skinparam defaultTextAlignment center
+skinparam RoundCorner 0
+hide stereotype
+left to right direction
+skinparam packageStyle rectangle
+actor "Посетитель" as Visitor
+actor "Клиент API" as Api
+actor "Оператор" as Operator
+actor "Администратор" as Admin
+rectangle "Каталог недвижимости" {
+  usecase "Поиск жилья\n(список и карта)" as U1
+  usecase "Просмотр объекта,\nпредложений и истории цен" as U2
+  usecase "Просмотр обзора цен" as U3
+  usecase "Ведение избранного" as U4
+  usecase "Сравнение объектов" as U5
+  usecase "Чтение списка и объекта\nчерез JSON API" as U6
+  usecase "Сбор одной карточки" as U7
+  usecase "Региональный обход" as U8
+  usecase "Настройка источников" as U9
+  usecase "Ведение справочников" as U10
+}
+Visitor -- U1
+Visitor -- U2
+Visitor -- U3
+Visitor -- U4
+Visitor -- U5
+Api -- U6
+Operator -- U7
+Operator -- U8
+Admin -- U9
+Admin -- U10
+@enduml

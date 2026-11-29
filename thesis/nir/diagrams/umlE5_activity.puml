@@ -1,0 +1,38 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam dpi 300
+skinparam ArrowColor black
+skinparam LineColor black
+skinparam defaultTextAlignment center
+skinparam RoundCorner 0
+hide stereotype
+skinparam activity {
+ BackgroundColor white
+ BorderColor black
+ DiamondBackgroundColor white
+ DiamondBorderColor black
+}
+|Посетитель|
+start
+:Указать фильтры;
+:Отправить запрос поиска;
+|Веб-интерфейс и каталог|
+:Проверить CatalogFilters;
+if (Фильтры корректны?) then (да)
+  :Открыть согласованный\nснимок PostgreSQL;
+  :Выбрать активные\nmatching_offers();
+  :Отобрать и отсортировать объекты;
+  :Загрузить страницу, предложения\nи последние цены;
+  :Завершить чтение;
+  :Сформировать HTML выдачи;
+else (нет)
+  :Сформировать сообщение\nоб ошибке фильтров;
+endif
+|Посетитель|
+:Просмотреть ответ;
+stop
+@enduml
