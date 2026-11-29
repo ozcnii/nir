@@ -204,21 +204,24 @@ def verify_invalid_card(
     @contextmanager
     def response_page(case: str) -> Iterator[Page]:
         def serve(route: Route) -> None:
-            if case == "redirect" and route.request.url == url:
-                route.fulfill(status=302, headers={"location": redirect})
-            else:
-                route.fulfill(
-                    status=200,
-                    content_type="text/html",
-                    body=(
-                        (
-                            f"<script>{script({})}</script>"
-                            if case == "foreign_state"
-                            else ""
-                        )
-                        + projection_html(offers[case], product)
-                    ),
+            if route.request.url != url:
+                route.abort()
+                return
+            # Playwright routes only the first URL of an HTTP redirect.
+            # Change the loaded identity without contacting the real site.
+            prefix = ""
+            if case == "redirect":
+                prefix = (
+                    f"<script>history.replaceState(null, '', {json.dumps(redirect)})"
+                    "</script>"
                 )
+            elif case == "foreign_state":
+                prefix = f"<script>{script({})}</script>"
+            route.fulfill(
+                status=200,
+                content_type="text/html",
+                body=prefix + projection_html(offers[case], product),
+            )
 
         with browser_page() as page:
             page.route("**/*", serve)
