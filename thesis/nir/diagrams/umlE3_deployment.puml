@@ -1,0 +1,41 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam dpi 300
+skinparam ArrowColor black
+skinparam LineColor black
+skinparam defaultTextAlignment center
+skinparam RoundCorner 0
+hide stereotype
+skinparam componentStyle rectangle
+top to bottom direction
+node "Рабочая станция" as Host {
+ artifact "Веб-браузер" as Client
+ artifact "Терминал" as CLI
+ node "Среда Docker Compose" as Docker {
+   node "Контейнер app (постоянный)" as App {
+     artifact "Python 3.13 + Django\nвеб-сервер :8000" as Web
+   }
+   node "Контейнер app (run --rm)" as Worker {
+     artifact "Команда collect" as Job
+     artifact "Playwright + Chromium" as Chromium
+     Job -- Chromium
+   }
+   node "Контейнер db" as PgNode {
+     artifact "PostgreSQL 17.12" as PG
+   }
+   storage "Том db" as Volume
+   PG -- Volume
+ }
+ Client --> Web : HTTP, loopback\nAPP_PORT (8000)
+ CLI --> Job : docker compose run
+ Web --> PG : сеть Compose\nTCP 5432
+ Job --> PG : сеть Compose\nTCP 5432
+}
+node "Внешние площадки" as External
+Chromium --> External : HTTPS
+
+@enduml

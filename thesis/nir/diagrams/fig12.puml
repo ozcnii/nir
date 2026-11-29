@@ -1,0 +1,43 @@
+@startuml
+skinparam monochrome true
+skinparam shadowing false
+skinparam backgroundColor white
+skinparam defaultFontName Arial
+skinparam defaultFontSize 17
+skinparam dpi 300
+skinparam ArrowColor black
+skinparam LineColor black
+skinparam defaultTextAlignment center
+skinparam RoundCorner 0
+hide stereotype
+skinparam sequenceMessageAlign center
+hide footbox
+actor "Оператор" as O
+participant "Сборщик" as C
+participant "Каталог" as K
+database "PostgreSQL" as D
+O -> C : collect(URL)
+activate C
+C -> C : Чтение и\nнормализация карточки
+C -> K : accept_snapshot(снимок)
+activate K
+alt Недоступный снимок
+ K --> C : unavailable
+ C --> O : Ошибка сбора
+else Допустимый новый снимок квартиры
+ K -> D : Начать транзакцию;\nнайти ключ
+ D --> K : Публикации нет
+ K -> D : Проверить справочники;\nвыбрать кандидатов
+ D --> K : Кандидаты
+ K -> K : choose_flat()
+ K -> D : Сохранить объект\nи публикацию
+ opt Цена известна
+ K -> D : Записать наблюдение цены
+ end
+ K -> D : Завершить транзакцию
+ K --> C : created
+ C --> O : Результат JSON
+end
+deactivate K
+deactivate C
+@enduml

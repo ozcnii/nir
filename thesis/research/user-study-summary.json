@@ -1,0 +1,94 @@
+{
+  "participants": 4,
+  "reported_attempts": 24,
+  "reported_answers": 24,
+  "organizer_confirmed_answers": 24,
+  "catalog_answers_checked_against_frozen_data": 12,
+  "total_seconds": {
+    "manual": 1897,
+    "system": 1098
+  },
+  "individual_seconds": {
+    "P01": {
+      "manual": 546,
+      "system": 474
+    },
+    "P02": {
+      "manual": 430,
+      "system": 266
+    },
+    "P03": {
+      "manual": 340,
+      "system": 99
+    },
+    "P04": {
+      "manual": 581,
+      "system": 259
+    }
+  },
+  "differences_seconds": {
+    "T1": [
+      -15,
+      -18,
+      127,
+      7
+    ],
+    "T2": [
+      57,
+      165,
+      90,
+      144
+    ],
+    "T3": [
+      30,
+      17,
+      24,
+      171
+    ]
+  },
+  "medians_seconds": {
+    "T1": -4.0,
+    "T2": 117.0,
+    "T3": 27.0
+  },
+  "faster_pairs": 10,
+  "slower_pairs": 2,
+  "relative_total_reduction_percent": 42.11913547706906,
+  "pairs_with_explicit_no_assistance_or_interruption": {
+    "T1": [
+      "P03"
+    ],
+    "T2": [
+      "P03"
+    ],
+    "T3": [
+      "P03"
+    ]
+  },
+  "eligible_differences_seconds": {
+    "T1": {
+      "P03": 127
+    },
+    "T2": {
+      "P03": 90
+    },
+    "T3": {
+      "P03": 24
+    }
+  },
+  "eligible_pair_counts": {
+    "T1": 1,
+    "T2": 1,
+    "T3": 1
+  },
+  "eligible_medians_seconds": {
+    "T1": 127,
+    "T2": 90,
+    "T3": 24
+  },
+  "assistance_or_interruption_status": {
+    "explicitly_none_attempts": 6,
+    "unknown_attempts": 18
+  },
+  "interpretation": "Описательное сравнение всех предоставленных замеров; правильность подтверждена организатором. Только явно самостоятельные по формам пары включены в отдельный расчёт. Независимая повторная проверка живых карточек ограничена; организатор подтвердил порядок и отсутствие лимита и пропусков; точные отметки начала двух сессий несогласованны."
+}
