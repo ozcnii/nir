@@ -4,10 +4,11 @@
 Запуск из thesis/nir/restructure/build: bash make.sh
 Содержание статическое: страницы заголовков берутся из PDF предыдущего прохода (pages.json).
 """
-import copy, json, re, subprocess, sys
+import copy, json, os, re, subprocess, sys
 from pathlib import Path
 
 import docx
+import docx.text.paragraph
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Cm, Pt
 from docx.enum.text import WD_TAB_ALIGNMENT
@@ -254,6 +255,124 @@ def template_heading_ids(d: docx.Document) -> None:
             el.getparent().remove(el)
 
 
+def move_after_caption(img, cap, k, num):
+    """Переносит k абзацев, стоящих после подписи cap, перед абзацем-рисунком img."""
+    moved = 0
+    while moved < k:
+        nxt = cap.getnext()
+        assert nxt is not None and nxt.tag in (qn("w:p"), qn("w:bookmarkStart"), qn("w:bookmarkEnd")), num
+        if nxt.tag == qn("w:p"):
+            style = nxt.find(qn("w:pPr") + "/" + qn("w:pStyle"))
+            # переносится обычный текст, таблица с подписью или (для А.1) заголовок пункта с текстом
+            assert not nxt.findall(".//" + qn("w:drawing")), (num, "рисунок")
+            if style is not None and style.get(qn("w:val")) == "TableCaption":
+                # таблица переносится вместе с подписью и считается одним абзацем
+                tbl = nxt.getnext()
+                assert tbl.tag == qn("w:tbl"), num
+                img.addprevious(nxt)
+                img.addprevious(tbl)
+                moved += 1
+                continue
+            assert style is None or style.get(qn("w:val")) == "31" and k > 1, (num, style.get(qn("w:val")))
+        img.addprevious(nxt)
+        moved += nxt.tag == qn("w:p")
+
+
+def apply_layout(d: docx.Document, cfg: dict) -> None:
+    """Доводка вёрстки по layout.json (памятка СТО, п. 17: без пустот перед рисунками).
+    move: {"N": k} – k абзацев после подписи рисунка N переносятся перед рисунком,
+          {"N": [k, "M"]} или {"N": [[k1, "M1"], [k2, "M2"]]} – абзацы после подписей рисунков M
+          переносятся перед рисунком N;
+    scale: {"N": s} – рисунок N уменьшается до доли s (не меньше 0,85)."""
+    caps = {}
+    for p in d.paragraphs:
+        m = re.match(r"Рисунок ([\dА-Я.]+) – ", p.text.strip())
+        if m and p.style.name == "Figure Caption":
+            img = p._p.getprevious()
+            assert img is not None and img.findall(".//" + qn("w:drawing")), m.group(1)
+            caps[m.group(1)] = (img, p._p)
+    for num, spec in cfg.get("move", {}).items():
+        img, _ = caps[num]
+        spec = [[spec, num]] if isinstance(spec, int) else [spec] if isinstance(spec[0], int) else spec
+        for k, src in spec:
+            move_after_caption(img, caps[src][1], k, num)
+    a_ext = "{http://schemas.openxmlformats.org/drawingml/2006/main}ext"
+    for num, s in cfg.get("scale", {}).items():
+        assert 0.85 <= s <= 1, (num, s)
+        img, _ = caps[num]
+        for el in img.iter(qn("wp:extent"), a_ext):
+            for a in ("cx", "cy"):
+                if el.get(a):
+                    el.set(a, str(round(int(el.get(a)) * s)))
+
+
+def table_number(tbl):
+    prev = tbl.getprevious()
+    while prev is not None and prev.tag != qn("w:p"):
+        prev = prev.getprevious()
+    m = re.match(r"Таблица ([\dА-Я.]+) – ", prev.xpath("string(.)").strip()) if prev is not None else None
+    return m.group(1) if m else None
+
+
+def mark_tables(d: docx.Document) -> None:
+    """Служебная сборка (MARK=1): в первую ячейку каждой строки таблицы добавляется невидимая
+    метка @@N#j@@ (1 пт, белый цвет), по которой find_breaks.py находит страницу строки."""
+    for t in d.tables:
+        num = table_number(t._tbl)
+        if not num:
+            continue
+        for j, tr in enumerate(t._tbl.tr_lst):
+            if j == 0:
+                continue
+            para = tr.tc_lst[0].findall(qn("w:p"))[-1]
+            r = OxmlElement("w:r"); rpr = OxmlElement("w:rPr")
+            col = OxmlElement("w:color"); col.set(qn("w:val"), "FFFFFF")
+            sz = OxmlElement("w:sz"); sz.set(qn("w:val"), "2")
+            rpr.append(col); rpr.append(sz); r.append(rpr)
+            tx = OxmlElement("w:t"); tx.text = f"@@{num}#{j}@@"; r.append(tx)
+            para.append(r)
+
+
+def row_props(tr, header=False):
+    trpr = tr.get_or_add_trPr()
+    for tag in ("w:cantSplit",) + (("w:tblHeader",) if header else ()):
+        if trpr.find(qn(tag)) is None:
+            trpr.append(OxmlElement(tag))
+
+
+def split_tables(d: docx.Document, splits: dict, keep=()) -> None:
+    """«Продолжение таблицы N» (пример №4, с. 44): таблица делится перед строками из splits[N],
+    над каждой частью ставится надпись, шапка повторяется. Таблицы из keep не делятся."""
+    for t in d.tables:
+        tbl = t._tbl
+        num = table_number(tbl)
+        for k, tr in enumerate(tbl.tr_lst):
+            row_props(tr, header=k == 0)
+            if num in keep and k < len(tbl.tr_lst) - 1:
+                for para in tr.iter(qn("w:p")):
+                    docx.text.paragraph.Paragraph(para, None).paragraph_format.keep_with_next = True
+        if num not in splits:
+            continue
+        rows = list(tbl.tr_lst)
+        cuts = sorted(splits[num])
+        assert all(0 < c < len(rows) for c in cuts), (num, cuts)
+        anchor = tbl
+        for i, start in enumerate(cuts):
+            end = cuts[i + 1] if i + 1 < len(cuts) else len(rows)
+            part = copy.deepcopy(tbl)
+            for tr in part.tr_lst[1:]:
+                part.remove(tr)
+            for tr in rows[start:end]:
+                part.append(tr)
+            cap = d.add_paragraph(f"Продолжение таблицы {num}", style="Table Caption")._p
+            cap.get_or_add_pPr()
+            cap_p = docx.text.paragraph.Paragraph(cap, None)
+            cap_p.paragraph_format.keep_with_next = True
+            anchor.addnext(cap)
+            cap.addnext(part)
+            anchor = part
+
+
 def main() -> None:
     OUT.mkdir(exist_ok=True)
     md = OUT / "body.md"
@@ -266,6 +385,12 @@ def main() -> None:
     format_formulas(body)
     dash_bullets(body)
     template_heading_ids(body)
+    layout = HERE / "layout.json"
+    cfg = json.loads(layout.read_text()) if layout.exists() else {}
+    apply_layout(body, cfg)
+    if os.environ.get("MARK") == "1":
+        mark_tables(body)
+    split_tables(body, cfg.get("split", {}), cfg.get("keep", []))
     body.save(str(OUT / "body.docx"))
     pages = json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
     entries = [(lvl, t, pages.get(t, 0)) for lvl, t in toc_headings(body)]

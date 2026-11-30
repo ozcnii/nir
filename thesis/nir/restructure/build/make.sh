@@ -15,6 +15,7 @@ for i in 1 2; do
 done
 [ "${stable:-0}" = 1 ] || echo "Внимание: номера страниц в содержании не сошлись, запустите make.sh ещё раз" >&2
 pdfinfo out/report.pdf | grep Pages
+uv run -q --no-project --python 3.13 --with pymupdf==1.26.5 python check_layout.py out/report.pdf
 if [ "${1:-}" = "--publish" ]; then
   cp out/report.docx "../../Отчёт НИР — 7 семестр (переработанная редакция).docx"
   cp out/report.pdf "../../Отчёт НИР — 7 семестр (переработанная редакция).pdf"
