@@ -162,7 +162,7 @@ def format_body(d: docx.Document) -> None:
             p.paragraph_format.line_spacing = 1.0
             for run in p.runs:
                 run.font.name = "Courier New"
-                run.font.size = Pt(10)
+                run.font.size = Pt(9)
                 rpr = run._r.get_or_add_rPr()
                 fonts = rpr.find(qn("w:rFonts"))
                 for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
