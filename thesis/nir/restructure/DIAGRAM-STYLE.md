@@ -76,3 +76,9 @@ rsvg-convert -z 3 -b white /tmp/<имя>.svg -o thesis/nir/diagrams/<имя>.png
 обновляются командой `StarUML image <модель>.mdj -f svg -s "@Diagram" -o "svg/<%=element.name%>.svg"`
 (диаграмма последовательности выгружается под именем «Поиск жилья» и переименовывается в
 `umlE7_sequence_search.svg`).
+
+## Схемы алгоритмов (раздел 2.5)
+
+Схемы алгоритмов – не UML и строятся не в StarUML, а как в курсовом проекте
+(`6sem/software-engineering/diagrams/algorithms/flowcharts.py`): скрипт → SVG/PNG, обозначения по
+ГОСТ 19.701-90. Подпись: «Рисунок N – Схема алгоритма …» (не «блок-схема»).
