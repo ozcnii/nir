@@ -1,0 +1,261 @@
+{
+ "out": "/tmp/wf.mdj",
+ "diagrams": [
+  {
+   "name": "umlE12_physical_model",
+   "type": "erd",
+   "nodes": [
+    {
+     "id": "reg",
+     "name": "regions",
+     "x": 10,
+     "y": 30,
+     "cols": [
+      [
+       "PK",
+       "id",
+       "bigint"
+      ],
+      [
+       "",
+       "name",
+       "text"
+      ]
+     ]
+    },
+    {
+     "id": "pt",
+     "name": "property_types",
+     "x": 600,
+     "y": 30,
+     "cols": [
+      [
+       "PK",
+       "id",
+       "bigint"
+      ],
+      [
+       "",
+       "name",
+       "text"
+      ]
+     ]
+    },
+    {
+     "id": "prop",
+     "name": "properties",
+     "x": 270,
+     "y": 110,
+     "cols": [
+      [
+       "PK",
+       "id",
+       "bigint"
+      ],
+      [
+       "FK",
+       "region_id",
+       "bigint"
+      ],
+      [
+       "FK",
+       "property_type_id",
+       "bigint"
+      ],
+      [
+       "",
+       "address",
+       "text"
+      ],
+      [
+       "",
+       "latitude",
+       "numeric(10,7)"
+      ],
+      [
+       "",
+       "longitude",
+       "numeric(10,7)"
+      ],
+      [
+       "",
+       "area_m2",
+       "numeric(12,2)"
+      ],
+      [
+       "",
+       "rooms",
+       "smallint"
+      ],
+      [
+       "",
+       "floor",
+       "smallint"
+      ],
+      [
+       "",
+       "floors_total",
+       "smallint"
+      ],
+      [
+       "",
+       "land_area_m2",
+       "numeric(14,2)"
+      ]
+     ]
+    },
+    {
+     "id": "ad",
+     "name": "ads",
+     "x": 270,
+     "y": 420,
+     "cols": [
+      [
+       "PK",
+       "id",
+       "bigint"
+      ],
+      [
+       "FK",
+       "property_id",
+       "bigint"
+      ],
+      [
+       "FK",
+       "source_code",
+       "text"
+      ],
+      [
+       "",
+       "external_id",
+       "text"
+      ],
+      [
+       "",
+       "url",
+       "text"
+      ],
+      [
+       "",
+       "deal_type",
+       "text"
+      ],
+      [
+       "",
+       "market_segment",
+       "text"
+      ],
+      [
+       "",
+       "description",
+       "text"
+      ],
+      [
+       "",
+       "is_active",
+       "boolean"
+      ],
+      [
+       "",
+       "observed_at",
+       "timestamptz"
+      ],
+      [
+       "",
+       "photos",
+       "jsonb"
+      ],
+      [
+       "",
+       "photos_observed_at",
+       "timestamptz"
+      ]
+     ]
+    },
+    {
+     "id": "src",
+     "name": "sources",
+     "x": 10,
+     "y": 480,
+     "cols": [
+      [
+       "PK",
+       "code",
+       "text"
+      ],
+      [
+       "",
+       "enabled",
+       "boolean"
+      ]
+     ]
+    },
+    {
+     "id": "ph",
+     "name": "price_history",
+     "x": 640,
+     "y": 480,
+     "cols": [
+      [
+       "PK",
+       "id",
+       "bigint"
+      ],
+      [
+       "FK",
+       "ad_id",
+       "bigint"
+      ],
+      [
+       "",
+       "observed_at",
+       "timestamptz"
+      ],
+      [
+       "",
+       "price_rub",
+       "numeric(16,2)"
+      ],
+      [
+       "",
+       "price_kind",
+       "text"
+      ]
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "reg",
+     "to": "prop",
+     "c1": "1",
+     "c2": "0..*"
+    },
+    {
+     "from": "pt",
+     "to": "prop",
+     "c1": "1",
+     "c2": "0..*"
+    },
+    {
+     "from": "prop",
+     "to": "ad",
+     "c1": "1",
+     "c2": "1..*"
+    },
+    {
+     "from": "src",
+     "to": "ad",
+     "c1": "1",
+     "c2": "0..*"
+    },
+    {
+     "from": "ad",
+     "to": "ph",
+     "c1": "1",
+     "c2": "0..*"
+    }
+   ]
+  }
+ ]
+}

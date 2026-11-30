@@ -270,8 +270,8 @@ function buildERD(spec, root) {
     const v = app.factory.createModelAndView({ id: "ERDEntity", diagram, editor, parent: dm, x1: n.x, y1: n.y, x2: n.x + 160, y2: n.y + 60,
       modelInitializer: (m) => {
         m.name = n.name;
-        for (const [key, cn] of n.cols) {
-          const c = new type.ERDColumn(); c.name = cn; c._parent = m;
+        for (const [key, cn, ct] of n.cols) {
+          const c = new type.ERDColumn(); c.name = cn; c._parent = m; if (ct) c.type = ct;
           c.primaryKey = key.includes("PK"); c.foreignKey = key.includes("FK");
           m.columns.push(c);
         }
