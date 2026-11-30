@@ -9,7 +9,8 @@ from pathlib import Path
 
 import docx
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Pt
+from docx.shared import Cm, Pt
+from docx.enum.text import WD_TAB_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docxcompose.composer import Composer
@@ -189,6 +190,32 @@ def format_body(d: docx.Document) -> None:
                     set_style(cp, "Table Cell") if "Table Cell" in styles else no_indent(cp, WD_ALIGN_PARAGRAPH.LEFT)
 
 
+def format_formulas(d: docx.Document) -> None:
+    """Памятка СТО, п. 15: формула по центру, номер по правому краю, «где» без отступа."""
+    for p in d.paragraphs:
+        text = p.text.strip()
+        if p.style.name != "Normal" or not p.runs:
+            continue
+        if text.startswith("где "):
+            p.paragraph_format.first_line_indent = 0
+        elif re.match(r"^[^\s–]+ = ", text):
+            pf = p.paragraph_format
+            pf.first_line_indent = 0
+            pf.left_indent = 0
+            number = re.search(r",\s*\((\d+)\)$", text)
+            if not number:
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+                continue
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            pf.tab_stops.add_tab_stop(Cm(8.5), WD_TAB_ALIGNMENT.CENTER)
+            pf.tab_stops.add_tab_stop(Cm(17), WD_TAB_ALIGNMENT.RIGHT)
+            last = p.runs[-1]
+            assert re.search(r",\s*\(\d+\)$", last.text), text
+            last.text = re.sub(r",\s*\(\d+\)$", ",", last.text)
+            p.add_run(f"\t({number.group(1)})")
+            p.runs[0].text = "\t" + p.runs[0].text
+
+
 def dash_bullets(d: docx.Document) -> None:
     numbering = d.part.numbering_part.element
     for lvl in numbering.iter(qn("w:lvl")):
@@ -236,6 +263,7 @@ def main() -> None:
                     "--reference-doc", str(TEMPLATE), "--syntax-highlighting=none", "-o", str(raw)], check=True)
     body = docx.Document(str(raw))
     format_body(body)
+    format_formulas(body)
     dash_bullets(body)
     template_heading_ids(body)
     body.save(str(OUT / "body.docx"))
