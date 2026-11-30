@@ -58,7 +58,7 @@ for y, parts in [(1,[(60,"Циан", "0.8",""),(60,"Домклик","0.9",""),(4
 ax.set_yticks([0,1],["Разбиение","Формирование"])
 ax.set_xlim(0,170)
 ax.set_xticks([0,40,80,120,168])
-ax.set_xlabel("Число уникальных публикаций")
+ax.set_xlabel("Число уникальных объявлений")
 ax.spines["left"].set_visible(False)
 ax.tick_params(axis="y",length=0)
 fig.tight_layout()
@@ -66,7 +66,7 @@ save(fig,"figure_corpus.png")
 
 # #39: exactly two true duplicate pairs; both normalized; neither admitted/merged.
 fig, ax = plt.subplots(figsize=(6.3,2.3))
-steps=["Подтверждённые совпадения","Обе публикации нормализованы","Пары дошли до отбора","Пары объединены"]
+steps=["Подтверждённые совпадения","Оба объявления нормализованы","Пары дошли до отбора","Пары объединены"]
 values=[2,2,0,0]
 ys=list(range(3,-1,-1))
 ax.barh(ys,values,color="0.72",edgecolor="0.25",height=.45,linewidth=.7)
@@ -87,8 +87,8 @@ save(fig,"figure_duplicate_losses.png")
 # min/max interval and median. Horizontal axes deliberately separate.
 fig, axs = plt.subplots(1,2,figsize=(6.5,2.55),sharey=True)
 for ax,s,title,xlim,tick in [
-    (axs[0],"main","а) Основная серия (41 публикация)",(125,255),25),
-    (axs[1],"hard","б) Сложная серия (16 публикаций)",(55,85),10)]:
+    (axs[0],"main","а) Основная серия (41 объявление)",(125,255),25),
+    (axs[1],"hard","б) Сложная серия (16 объявлений)",(55,85),10)]:
     for y,m in enumerate(["M2","M1","M0"]):
         vs=rows[(s,m,"Offline целиком")]
         ax.hlines(y,min(vs),max(vs),color="0.35",linewidth=1,zorder=2)
