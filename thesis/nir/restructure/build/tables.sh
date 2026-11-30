@@ -8,7 +8,11 @@ export PATH=$HOME/.local/bin:/opt/homebrew/bin:/Applications/LibreOffice.app/Con
 PAGES=${1:-out/pages.json}
 for i in 1 2 3 4 5; do
   MARK=1 uv run -q --no-project --python 3.13 --with python-docx==1.1.2 --with docxcompose==1.4.0 --with "setuptools<81" --with pillow==12.0.0 python -W ignore build.py "$PAGES" >/dev/null
-  soffice --headless --convert-to pdf --outdir out out/report.docx >/dev/null 2>&1
+  if [ "${RENDER:-}" != libreoffice ] && [ -d "/Applications/Microsoft Word.app" ]; then
+    bash word_pdf.sh out/report.docx out/report.pdf
+  else
+    soffice --headless --convert-to pdf --outdir out out/report.docx >/dev/null 2>&1
+  fi
   new=$(uv run -q --no-project --python 3.13 --with pymupdf==1.26.5 python find_breaks.py out/report.pdf)
   old=$(python3 -c 'import json;print(json.dumps(json.load(open("layout.json")).get("split",{}),ensure_ascii=False))')
   echo "проход $i: $new"
