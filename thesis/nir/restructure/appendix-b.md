@@ -12,7 +12,7 @@
 
 ```python
 def accept_snapshot(snapshot: Mapping[str, object]) -> SnapshotResult:
-    """Accept one P3 snapshot atomically."""
+    """Accept one normalized snapshot atomically."""
     source = snapshot.get("source_code")
     external_id = snapshot.get("external_id")
     observed_at = snapshot.get("observed_at")
@@ -256,11 +256,6 @@ def lowest_quote(ads: QuerySet[Ad]) -> tuple[Subquery, Subquery]:
 
 def sort_properties(properties: QuerySet[Property], sort: str) -> QuerySet[Property]:
     if not sort:
-        if demo_prefix := getattr(settings, "CATALOG_DEMO_PREFIX", ""):
-            demo = Ad.objects.filter(
-                property_id=OuterRef("pk"), external_id__startswith=demo_prefix
-            )
-            return properties.order_by(Exists(demo).desc(), "pk")
         return properties.order_by("pk")
     field, _, direction = sort.partition("_")
     value = F("quote" if field == "price" else "area_m2")

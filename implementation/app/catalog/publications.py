@@ -65,7 +65,7 @@ def publication_deal(source: str, key: str) -> Deal | None:
 
 
 def accept_snapshot(snapshot: Mapping[str, object]) -> SnapshotResult:
-    """Accept one P3 snapshot atomically."""
+    """Accept one normalized snapshot atomically."""
     source = snapshot.get("source_code")
     external_id = snapshot.get("external_id")
     observed_at = snapshot.get("observed_at")
