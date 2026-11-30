@@ -70,17 +70,18 @@ function buildActivity(spec, root) {
 }
 
 function buildStructural(spec, root) {
-  const dt = spec.type === "usecase" ? "UMLUseCaseDiagram" : "UMLClassDiagram";
+  const dt = spec.type === "usecase" ? "UMLUseCaseDiagram" : spec.type === "component" ? "UMLComponentDiagram" : "UMLClassDiagram";
   const diagram = app.factory.createDiagram({ id: dt, parent: root, diagramInitializer: (d) => { d.name = spec.name; } });
   app.diagrams.setCurrentDiagram(diagram);
   const editor = app.diagrams.getEditor();
   const views = {};
   let x = 40;
   for (const n of spec.nodes) {
-    const id = n.kind === "actor" ? "UMLActor" : n.kind === "usecase" ? "UMLUseCase" : "UMLClass";
+    const id = n.kind === "actor" ? "UMLActor" : n.kind === "usecase" ? "UMLUseCase" : n.kind === "component" ? "UMLComponent" : "UMLClass";
     const v = app.factory.createModelAndView({ id, diagram, editor, parent: root, x1: x, y1: 40, x2: x + 120, y2: 100,
       modelInitializer: (m) => {
         m.name = n.name;
+        if (n.stereotype) m.stereotype = n.stereotype;
         for (const [an, at] of (n.attrs || [])) { const a = new type.UMLAttribute(); a.name = an; a.type = at; a._parent = m; m.attributes.push(a); }
         for (const on of (n.ops || [])) {
           const o = new type.UMLOperation(); o._parent = m;
@@ -92,6 +93,7 @@ function buildStructural(spec, root) {
       } });
     if (!v) log("node fail " + n.id);
     views[n.id] = v; x += 160;
+    spec._views = views;
   }
   const kinds = { include: "UMLInclude", extend: "UMLExtend", assoc: "UMLAssociation", dep: "UMLDependency", gen: "UMLGeneralization" };
   for (const e of spec.edges) {
@@ -551,7 +553,7 @@ function run(arg) {
     const spec = JSON.parse(fs.readFileSync(arg, "utf8"));
     const root = app.project.getProject().ownedElements[0];
     for (const d of spec.diagrams) {
-      const diagram = d.type === "wireframe" ? buildWireframe(d, root) : d.type === "erd" ? buildERD(d, root) : d.type === "sequence" ? buildSequence(d, root) : d.type === "activity" ? buildActivity(d, root) : d.type && d.type !== "state" ? buildStructural(d, root) : buildState(d, root);
+      const diagram = d.type === "component" ? buildStructural(d, root) : d.type === "wireframe" ? buildWireframe(d, root) : d.type === "erd" ? buildERD(d, root) : d.type === "sequence" ? buildSequence(d, root) : d.type === "activity" ? buildActivity(d, root) : d.type && d.type !== "state" ? buildStructural(d, root) : buildState(d, root);
       app.diagrams.repaint();
       const ls = d.lineStyle === "rect" ? type.EdgeView.LS_RECTILINEAR : type.EdgeView.LS_OBLIQUE;
       const cv = app.diagrams.getEditor().canvas;
