@@ -336,6 +336,43 @@ function wfLayout(diagram, d, cv) {
   app.diagrams.repaint();
 }
 
+function buildDeployment(spec, root) {
+  const diagram = app.factory.createDiagram({ id: "UMLDeploymentDiagram", parent: root, diagramInitializer: (d) => { d.name = spec.name; } });
+  app.diagrams.setCurrentDiagram(diagram);
+  const editor = app.diagrams.getEditor();
+  const views = {}, placed = [];
+  for (const n of spec.nodes) {
+    const parent = n.parent ? views[n.parent] : null;
+    const v = app.factory.createModelAndView({ id: n.kind === "node" ? "UMLNode" : "UMLComponent", diagram, editor,
+      parent: parent ? parent.model : root, containerView: parent || null,
+      x1: n.x, y1: n.y, x2: n.x + n.w, y2: n.y + n.h, modelInitializer: (m) => { m.name = n.name; } });
+    if (!v) { log("dep node fail " + n.id); continue; }
+    views[n.id] = v; placed.push([v, n]);
+  }
+  const kinds = { dep: "UMLDependency", path: "UMLCommunicationPath" };
+  const edges = [];
+  for (const e of spec.edges) {
+    const t = views[e.from], h = views[e.to];
+    const ev = app.factory.createModelAndView({ id: kinds[e.kind], diagram, editor, parent: t.model, tailView: t, headView: h, tailModel: t.model, headModel: h.model, x1: 0, y1: 0, x2: 0, y2: 0,
+      modelInitializer: (m) => { if (e.label && m.end2) m.end2.name = e.label; else if (e.label) m.name = e.label; } });
+    if (!ev) log("dep edge fail " + e.from + "->" + e.to); else edges.push([ev, e]);
+  }
+  diagram._dep = { placed, edges };
+  return diagram;
+}
+function depLayout(diagram, d, cv) {
+  const { placed, edges } = diagram._dep;
+  for (let pass = 0; pass < 2; pass++) {
+    for (const [v, n] of placed) { v.autoResize = false; v.left = n.x; v.top = n.y; v.width = n.w; v.height = n.h; }
+    diagram.arrangeDiagram(cv);
+  }
+  for (const [ev, e] of edges) {
+    if (e.pts) { ev.points.clear(); for (const [x, y] of e.pts) ev.points.add(new type.Point(x, y)); }
+  }
+  diagram.arrangeDiagram(cv);
+  app.diagrams.repaint();
+}
+
 function anchorOf(e) {
   const n = e.points.count();
   let mid = Math.floor(n / 2); if (n % 2 === 0) mid--;
@@ -553,11 +590,12 @@ function run(arg) {
     const spec = JSON.parse(fs.readFileSync(arg, "utf8"));
     const root = app.project.getProject().ownedElements[0];
     for (const d of spec.diagrams) {
-      const diagram = d.type === "component" ? buildStructural(d, root) : d.type === "wireframe" ? buildWireframe(d, root) : d.type === "erd" ? buildERD(d, root) : d.type === "sequence" ? buildSequence(d, root) : d.type === "activity" ? buildActivity(d, root) : d.type && d.type !== "state" ? buildStructural(d, root) : buildState(d, root);
+      const diagram = d.type === "deployment" ? buildDeployment(d, root) : d.type === "component" ? buildStructural(d, root) : d.type === "wireframe" ? buildWireframe(d, root) : d.type === "erd" ? buildERD(d, root) : d.type === "sequence" ? buildSequence(d, root) : d.type === "activity" ? buildActivity(d, root) : d.type && d.type !== "state" ? buildStructural(d, root) : buildState(d, root);
       app.diagrams.repaint();
       const ls = d.lineStyle === "rect" ? type.EdgeView.LS_RECTILINEAR : type.EdgeView.LS_OBLIQUE;
       const cv = app.diagrams.getEditor().canvas;
       diagram.arrangeDiagram(cv);
+      if (d.type === "deployment") { depLayout(diagram, d, cv); log("built " + d.name + " views=" + diagram.ownedViews.length); continue; }
       if (d.type === "wireframe") { wfLayout(diagram, d, cv); log("built " + d.name + " views=" + diagram.ownedViews.length); continue; }
       if (d.type === "erd") { erdLayout(diagram, d, cv); log("built " + d.name + " views=" + diagram.ownedViews.length); continue; }
       if (d.type === "sequence") { seqLayout(diagram, d, cv); app.diagrams.repaint(); log("built " + d.name + " views=" + diagram.ownedViews.length); continue; }

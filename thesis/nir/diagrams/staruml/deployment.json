@@ -1,0 +1,177 @@
+{
+ "out": "/tmp/wf.mdj",
+ "diagrams": [
+  {
+   "name": "umlE10_deployment",
+   "type": "deployment",
+   "nodes": [
+    {
+     "id": "client",
+     "kind": "node",
+     "name": "Клиент – персональный компьютер",
+     "x": 20,
+     "y": 60,
+     "w": 270,
+     "h": 250
+    },
+    {
+     "id": "os_c",
+     "kind": "component",
+     "name": "Операционная система",
+     "x": 50,
+     "y": 120,
+     "w": 210,
+     "h": 50,
+     "parent": "client"
+    },
+    {
+     "id": "browser",
+     "kind": "component",
+     "name": "Браузер",
+     "x": 50,
+     "y": 220,
+     "w": 210,
+     "h": 50,
+     "parent": "client"
+    },
+    {
+     "id": "server",
+     "kind": "node",
+     "name": "Сервер",
+     "x": 360,
+     "y": 20,
+     "w": 660,
+     "h": 470
+    },
+    {
+     "id": "os_s",
+     "kind": "component",
+     "name": "Операционная система Linux",
+     "x": 390,
+     "y": 70,
+     "w": 260,
+     "h": 50,
+     "parent": "server"
+    },
+    {
+     "id": "app",
+     "kind": "node",
+     "name": "Контейнер приложения",
+     "x": 390,
+     "y": 150,
+     "w": 300,
+     "h": 310,
+     "parent": "server"
+    },
+    {
+     "id": "web",
+     "kind": "component",
+     "name": "Веб-приложение",
+     "x": 415,
+     "y": 205,
+     "w": 250,
+     "h": 50,
+     "parent": "app"
+    },
+    {
+     "id": "collect",
+     "kind": "component",
+     "name": "Подсистема сбора сведений",
+     "x": 415,
+     "y": 300,
+     "w": 250,
+     "h": 50,
+     "parent": "app"
+    },
+    {
+     "id": "chromium",
+     "kind": "component",
+     "name": "Браузер Chromium",
+     "x": 415,
+     "y": 395,
+     "w": 250,
+     "h": 50,
+     "parent": "app"
+    },
+    {
+     "id": "dbn",
+     "kind": "node",
+     "name": "Контейнер СУБД",
+     "x": 715,
+     "y": 150,
+     "w": 280,
+     "h": 220,
+     "parent": "server"
+    },
+    {
+     "id": "pg",
+     "kind": "component",
+     "name": "PostgreSQL",
+     "x": 745,
+     "y": 205,
+     "w": 220,
+     "h": 50,
+     "parent": "dbn"
+    },
+    {
+     "id": "db",
+     "kind": "component",
+     "name": "База данных",
+     "x": 745,
+     "y": 300,
+     "w": 220,
+     "h": 50,
+     "parent": "dbn"
+    },
+    {
+     "id": "sites",
+     "kind": "node",
+     "name": "Сайты площадок",
+     "x": 20,
+     "y": 400,
+     "w": 270,
+     "h": 90
+    }
+   ],
+   "edges": [
+    {
+     "from": "os_c",
+     "to": "browser",
+     "kind": "dep"
+    },
+    {
+     "from": "client",
+     "to": "server",
+     "kind": "path",
+     "label": "HTTP"
+    },
+    {
+     "from": "web",
+     "to": "pg",
+     "kind": "dep"
+    },
+    {
+     "from": "collect",
+     "to": "pg",
+     "kind": "dep"
+    },
+    {
+     "from": "collect",
+     "to": "chromium",
+     "kind": "dep"
+    },
+    {
+     "from": "pg",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "server",
+     "to": "sites",
+     "kind": "path",
+     "label": "HTTPS"
+    }
+   ]
+  }
+ ]
+}
