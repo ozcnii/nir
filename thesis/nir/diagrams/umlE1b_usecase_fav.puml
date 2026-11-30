@@ -1,0 +1,50 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 15
+skinparam dpi 300
+skinparam ArrowColor #000000
+skinparam LineColor #000000
+skinparam ArrowFontStyle italic
+skinparam defaultTextAlignment center
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam ranksep 22
+skinparam nodesep 8
+hide stereotype
+left to right direction
+actor "Посетитель" as V
+usecase "Просмотр избранного" as U5
+usecase "Сравнение объектов" as U6
+usecase "Сохранение объекта\nв избранное" as A1
+usecase "Удаление объекта\nиз избранного" as A2
+usecase "Добавление объекта\nв сравнение" as A3
+usecase "Удаление объекта\nиз сравнения" as A4
+usecase "Выбор вкладки\nвида сделки" as I1
+usecase "Переход в карточку\nобъекта" as I2
+usecase "Выбор объектов\nсравнения" as I3
+usecase "Выбор пары\nдля просмотра" as I4
+usecase "Задание бюджета" as I5
+usecase "Выбор критерия" as I6
+usecase "Подсветка\nразличий" as I7
+V -- U5
+V -- U6
+V -- A1
+V -- A2
+V -- A3
+V -- A4
+U5 <.. I1 : <<extend>>
+U5 <.. I2 : <<extend>>
+U6 <.. I3 : <<extend>>
+U6 <.. I4 : <<extend>>
+U6 <.. I5 : <<extend>>
+U6 <.. I6 : <<extend>>
+U6 <.. I7 : <<extend>>
+@enduml

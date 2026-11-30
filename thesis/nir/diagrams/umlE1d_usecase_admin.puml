@@ -1,0 +1,52 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 15
+skinparam dpi 300
+skinparam ArrowColor #000000
+skinparam LineColor #000000
+skinparam ArrowFontStyle italic
+skinparam defaultTextAlignment center
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam ranksep 22
+skinparam nodesep 8
+hide stereotype
+left to right direction
+actor "Администратор" as A
+usecase "Авторизация\nадминистратора" as A0
+usecase "Управление источниками\nсбора" as A1
+usecase "Ведение справочника\nрегионов" as A2
+usecase "Ведение справочника\nвидов жилья" as A3
+usecase "Ввод логина" as L1
+usecase "Ввод пароля" as L2
+usecase "Включение\nисточника" as T1
+usecase "Отключение\nисточника" as T2
+usecase "Добавление\nрегиона" as R1
+usecase "Изменение\nрегиона" as R2
+usecase "Удаление\nрегиона" as R3
+usecase "Добавление\nвида жилья" as H1
+usecase "Изменение\nвида жилья" as H2
+usecase "Удаление\nвида жилья" as H3
+A -- A0
+A -- A1
+A -- A2
+A -- A3
+A0 ..> L1 : <<include>>
+A0 ..> L2 : <<include>>
+A1 <.. T1 : <<extend>>
+A1 <.. T2 : <<extend>>
+A2 <.. R1 : <<extend>>
+A2 <.. R2 : <<extend>>
+A2 <.. R3 : <<extend>>
+A3 <.. H1 : <<extend>>
+A3 <.. H2 : <<extend>>
+A3 <.. H3 : <<extend>>
+@enduml

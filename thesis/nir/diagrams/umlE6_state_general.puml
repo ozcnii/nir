@@ -1,0 +1,63 @@
+@startuml
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 11
+skinparam dpi 300
+skinparam ArrowColor #000000
+skinparam ArrowThickness 0.8
+skinparam ArrowFontName "Arial"
+skinparam ArrowFontSize 10
+skinparam ArrowFontStyle plain
+skinparam RoundCorner 8
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
+<style>
+diamond {
+  BackgroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.8
+}
+</style>
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 0.8
+  StartColor #000000
+  EndColor #000000
+  FontSize 11
+  AttributeFontSize 11
+}
+
+
+
+state ВыборРежима <<choice>>
+[*] --> ВыборРежима
+
+state "<b>Работа с системой:</b>\n<b>посетитель</b>" as Visitor
+Visitor : include/Диаграмма состояний (режим посетителя)
+
+state "<b>Вход в служебный</b>\n<b>интерфейс</b>" as Login {
+  Login : entry/Отобразить форму входа
+  Login : do/Ввести имя пользователя
+  Login : do/Ввести пароль
+}
+
+state "<b>Работа с системой:</b>\n<b>администратор</b>" as Admin
+Admin : include/Диаграмма состояний (режим администратора)
+
+state "<b>Работа с системой:</b>\n<b>оператор</b>" as Operator
+Operator : include/Диаграмма состояний (режим оператора)
+
+ВыборРежима --> Visitor : [Открыт сайт каталога]
+ВыборРежима --> Login : [Открыт служебный интерфейс]
+ВыборРежима --> Operator : [Запущена команда сбора]
+
+Login --> Login : [Нажата кнопка "Войти", данные\nневерны]
+Login --> Admin : [Нажата кнопка "Войти", данные\nверны]
+
+Visitor --> [*] : [Страница закрыта]
+Admin --> [*] : [Нажата кнопка "Выйти"]
+Operator --> [*] : [Команда завершена]
+@enduml

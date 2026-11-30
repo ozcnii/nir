@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 218" width="880" height="218">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000"/>
+    </marker>
+  </defs>
+  <g font-family="Times New Roman" fill="#000" stroke="none">
+    <text x="105" y="50" font-size="17" font-weight="bold" text-anchor="middle">1 звено</text>
+    <text x="330" y="50" font-size="17" font-weight="bold" text-anchor="middle">2 звено</text>
+    <text x="555" y="50" font-size="17" font-weight="bold" text-anchor="middle">3 звено</text>
+    <text x="105" y="142" font-size="17" text-anchor="middle">Клиент</text>
+    <text x="330" y="132" font-size="17" text-anchor="middle">Сервер</text>
+    <text x="330" y="154" font-size="17" text-anchor="middle">приложений</text>
+    <text x="555" y="132" font-size="17" text-anchor="middle">Сервер</text>
+    <text x="555" y="154" font-size="17" text-anchor="middle">БД</text>
+    <text x="745" y="143" font-size="17" text-anchor="middle">База</text>
+    <text x="745" y="165" font-size="17" text-anchor="middle">данных</text>
+    <text x="216" y="101" font-size="16" text-anchor="middle">запрос</text>
+    <text x="216" y="191" font-size="16" text-anchor="middle">ответ</text>
+    <text x="441" y="101" font-size="16" text-anchor="middle">SQL</text>
+    <text x="441" y="191" font-size="16" text-anchor="middle">RS</text>
+  </g>
+  <g fill="none" stroke="#000" stroke-width="1.6">
+    <rect x="52" y="72" width="106" height="130"/>
+    <rect x="277" y="72" width="106" height="130"/>
+    <rect x="502" y="72" width="106" height="130"/>
+    <path d="M 693 100 L 693 180"/>
+    <path d="M 797 100 L 797 180"/>
+    <ellipse cx="745" cy="100" rx="52" ry="15"/>
+    <path d="M 693 180 A 52 15 0 0 0 797 180"/>
+    <path d="M 160 108 L 273 108" marker-end="url(#arr)"/>
+    <path d="M 273 167 L 160 167" marker-end="url(#arr)"/>
+    <path d="M 385 108 L 498 108" marker-end="url(#arr)"/>
+    <path d="M 498 167 L 385 167" marker-end="url(#arr)"/>
+    <path d="M 610 105 L 689 105" marker-end="url(#arr)"/>
+    <path d="M 689 150 L 610 150" marker-end="url(#arr)"/>
+  </g>
+</svg>

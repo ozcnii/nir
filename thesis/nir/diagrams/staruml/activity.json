@@ -1,0 +1,388 @@
+{
+ "out": "/tmp/nirtest/activity.mdj",
+ "diagrams": [
+  {
+   "name": "umlE5_activity_search",
+   "type": "activity",
+   "lanes": [
+    "Посетитель",
+    "Система"
+   ],
+   "rowHeight": 66,
+   "actionWidth": 150,
+   "bus": 60,
+   "nodes": [
+    {
+     "id": "i",
+     "kind": "initial",
+     "lane": 0,
+     "row": 0,
+     "col": 0
+    },
+    {
+     "id": "s1",
+     "kind": "action",
+     "lane": 1,
+     "row": 0,
+     "col": 0,
+     "name": "Отобразить страницу «Поиск недвижимости»"
+    },
+    {
+     "id": "d0",
+     "kind": "decision",
+     "lane": 0,
+     "row": 2,
+     "col": 0
+    },
+    {
+     "id": "a1",
+     "kind": "action",
+     "lane": 0,
+     "row": 3,
+     "col": 0,
+     "name": "Выбрать вид сделки"
+    },
+    {
+     "id": "a2",
+     "kind": "action",
+     "lane": 0,
+     "row": 4,
+     "col": 0,
+     "name": "Выбрать вид жилья"
+    },
+    {
+     "id": "a3",
+     "kind": "action",
+     "lane": 0,
+     "row": 5,
+     "col": 0,
+     "name": "Выбрать регион"
+    },
+    {
+     "id": "s2",
+     "kind": "action",
+     "lane": 1,
+     "row": 5,
+     "col": 1,
+     "name": "Обновить список районов и станций"
+    },
+    {
+     "id": "a4",
+     "kind": "action",
+     "lane": 0,
+     "row": 6,
+     "col": 0,
+     "name": "Выбрать район или станцию метро"
+    },
+    {
+     "id": "a5",
+     "kind": "action",
+     "lane": 0,
+     "row": 7,
+     "col": 0,
+     "name": "Ввести границы цены, площади и этажа"
+    },
+    {
+     "id": "a6",
+     "kind": "action",
+     "lane": 0,
+     "row": 8,
+     "col": 0,
+     "name": "Выбрать число комнат"
+    },
+    {
+     "id": "m1",
+     "kind": "merge",
+     "lane": 1,
+     "row": 9,
+     "col": 0
+    },
+    {
+     "id": "s3",
+     "kind": "action",
+     "lane": 1,
+     "row": 10,
+     "col": 0,
+     "name": "Проверить введённые значения"
+    },
+    {
+     "id": "d1",
+     "kind": "decision",
+     "lane": 1,
+     "row": 11,
+     "col": 0
+    },
+    {
+     "id": "s5",
+     "kind": "action",
+     "lane": 1,
+     "row": 12,
+     "col": 0,
+     "name": "Отобрать объекты с активной публикацией"
+    },
+    {
+     "id": "s4",
+     "kind": "action",
+     "lane": 1,
+     "row": 12,
+     "col": 1,
+     "name": "Вывести сообщение под полем"
+    },
+    {
+     "id": "d2",
+     "kind": "decision",
+     "lane": 1,
+     "row": 13,
+     "col": 0
+    },
+    {
+     "id": "s7",
+     "kind": "action",
+     "lane": 1,
+     "row": 14,
+     "col": 0,
+     "name": "Вывести число объектов и первые 20 объектов"
+    },
+    {
+     "id": "s6",
+     "kind": "action",
+     "lane": 1,
+     "row": 14,
+     "col": 1,
+     "name": "Вывести сообщение «По выбранным фильтрам ничего не найдено»"
+    },
+    {
+     "id": "d3",
+     "kind": "decision",
+     "lane": 0,
+     "row": 15,
+     "col": 0
+    },
+    {
+     "id": "a7",
+     "kind": "action",
+     "lane": 0,
+     "row": 16,
+     "col": 0,
+     "name": "Выбрать порядок сортировки"
+    },
+    {
+     "id": "s9",
+     "kind": "action",
+     "lane": 1,
+     "row": 16,
+     "col": 0,
+     "name": "Упорядочить список объектов"
+    },
+    {
+     "id": "d4",
+     "kind": "decision",
+     "lane": 0,
+     "row": 17,
+     "col": 0
+    },
+    {
+     "id": "a8",
+     "kind": "action",
+     "lane": 0,
+     "row": 18,
+     "col": 0,
+     "name": "Нажать кнопку «Сбросить фильтры»"
+    },
+    {
+     "id": "s8",
+     "kind": "action",
+     "lane": 1,
+     "row": 18,
+     "col": 1,
+     "name": "Очистить условия, кроме вида сделки"
+    },
+    {
+     "id": "f",
+     "kind": "final",
+     "lane": 0,
+     "row": 19,
+     "col": 0
+    }
+   ],
+   "edges": [
+    {
+     "from": "i",
+     "to": "s1"
+    },
+    {
+     "from": "s1",
+     "to": "d0",
+     "route": "topin"
+    },
+    {
+     "from": "d0",
+     "to": "a1",
+     "route": "leftbus"
+    },
+    {
+     "from": "d0",
+     "to": "a2",
+     "route": "leftbus"
+    },
+    {
+     "from": "d0",
+     "to": "a3",
+     "route": "leftbus"
+    },
+    {
+     "from": "d0",
+     "to": "a4",
+     "route": "leftbus"
+    },
+    {
+     "from": "d0",
+     "to": "a5",
+     "route": "leftbus"
+    },
+    {
+     "from": "d0",
+     "to": "a6",
+     "route": "leftbus"
+    },
+    {
+     "from": "a3",
+     "to": "s2"
+    },
+    {
+     "from": "a1",
+     "to": "m1",
+     "route": "rightbus"
+    },
+    {
+     "from": "a2",
+     "to": "m1",
+     "route": "rightbus"
+    },
+    {
+     "from": "s2",
+     "to": "m1"
+    },
+    {
+     "from": "a4",
+     "to": "m1",
+     "route": "rightbus"
+    },
+    {
+     "from": "a5",
+     "to": "m1",
+     "route": "rightbus"
+    },
+    {
+     "from": "a6",
+     "to": "m1",
+     "route": "rightbus"
+    },
+    {
+     "from": "m1",
+     "to": "s3"
+    },
+    {
+     "from": "s3",
+     "to": "d1"
+    },
+    {
+     "from": "d1",
+     "to": "s4",
+     "guard": "Значение некорректно"
+    },
+    {
+     "from": "s4",
+     "to": "d0",
+     "off": 8,
+     "via": "right"
+    },
+    {
+     "from": "d1",
+     "to": "s5",
+     "guard": "Значения корректны"
+    },
+    {
+     "from": "s5",
+     "to": "d2"
+    },
+    {
+     "from": "d2",
+     "to": "s7",
+     "labelSide": "left",
+     "guard": "Объекты найдены"
+    },
+    {
+     "from": "d2",
+     "to": "s6",
+     "guard": "Объектов нет"
+    },
+    {
+     "from": "s7",
+     "to": "d3",
+     "route": "hfirst"
+    },
+    {
+     "from": "d3",
+     "to": "a7",
+     "guard": "Изменить порядок"
+    },
+    {
+     "from": "a7",
+     "to": "s9"
+    },
+    {
+     "from": "s9",
+     "to": "s7"
+    },
+    {
+     "from": "d3",
+     "to": "d0",
+     "off": 30,
+     "guard": "Изменить условия",
+     "via": "left"
+    },
+    {
+     "from": "d3",
+     "to": "f",
+     "off": 6,
+     "guard": "Поиск завершён",
+     "via": "leftdown"
+    },
+    {
+     "from": "s6",
+     "to": "d4"
+    },
+    {
+     "from": "d4",
+     "to": "a8",
+     "guard": "Сбросить фильтры"
+    },
+    {
+     "from": "a8",
+     "to": "s8"
+    },
+    {
+     "from": "s8",
+     "to": "m1",
+     "off": 20,
+     "via": "right"
+    },
+    {
+     "from": "d4",
+     "to": "d0",
+     "off": 22,
+     "guard": "Изменить условия",
+     "via": "left"
+    },
+    {
+     "from": "d4",
+     "to": "f",
+     "off": 14,
+     "guard": "Поиск завершён",
+     "via": "leftdown"
+    }
+   ]
+  }
+ ]
+}

@@ -21,6 +21,9 @@ if TYPE_CHECKING:
 else:
     SourceAdminBase = ReferenceAdminBase = admin.ModelAdmin
 
+admin.site.site_header = "Купить или снять: администрирование"
+admin.site.site_title = "Купить или снять"
+
 
 @admin.register(Source)
 class SourceAdmin(SourceAdminBase):

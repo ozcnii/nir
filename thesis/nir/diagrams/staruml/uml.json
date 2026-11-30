@@ -1,0 +1,1016 @@
+{
+ "out": "/tmp/uml.mdj",
+ "diagrams": [
+  {
+   "name": "umlE1_usecase",
+   "type": "usecase",
+   "direction": "LR",
+   "nodesep": 0.15,
+   "ranksep": 0.6,
+   "nodes": [
+    {
+     "id": "V",
+     "kind": "actor",
+     "name": "Посетитель"
+    },
+    {
+     "id": "U1",
+     "kind": "usecase",
+     "name": "Поиск жилья"
+    },
+    {
+     "id": "U2",
+     "kind": "usecase",
+     "name": "Просмотр объектов на карте"
+    },
+    {
+     "id": "F1",
+     "kind": "usecase",
+     "name": "Выбор вида сделки"
+    },
+    {
+     "id": "F2",
+     "kind": "usecase",
+     "name": "Выбор вида жилья"
+    },
+    {
+     "id": "F3",
+     "kind": "usecase",
+     "name": "Выбор региона"
+    },
+    {
+     "id": "F4",
+     "kind": "usecase",
+     "name": "Выбор района или метро"
+    },
+    {
+     "id": "F5",
+     "kind": "usecase",
+     "name": "Задание цены"
+    },
+    {
+     "id": "F6",
+     "kind": "usecase",
+     "name": "Задание площади"
+    },
+    {
+     "id": "F7",
+     "kind": "usecase",
+     "name": "Выбор числа комнат"
+    },
+    {
+     "id": "F8",
+     "kind": "usecase",
+     "name": "Задание этажа"
+    },
+    {
+     "id": "F9",
+     "kind": "usecase",
+     "name": "Сортировка выдачи"
+    },
+    {
+     "id": "M1",
+     "kind": "usecase",
+     "name": "Изменение области карты"
+    }
+   ],
+   "edges": [
+    {
+     "from": "V",
+     "to": "U1",
+     "kind": "assoc"
+    },
+    {
+     "from": "V",
+     "to": "U2",
+     "kind": "assoc"
+    },
+    {
+     "from": "F1",
+     "to": "U1",
+     "kind": "extend"
+    },
+    {
+     "from": "F2",
+     "to": "U1",
+     "kind": "extend"
+    },
+    {
+     "from": "F3",
+     "to": "U1",
+     "kind": "extend"
+    },
+    {
+     "from": "F5",
+     "to": "U1",
+     "kind": "extend"
+    },
+    {
+     "from": "F7",
+     "to": "U1",
+     "kind": "extend"
+    },
+    {
+     "from": "F6",
+     "to": "U1",
+     "kind": "extend"
+    },
+    {
+     "from": "F8",
+     "to": "U1",
+     "kind": "extend"
+    },
+    {
+     "from": "F4",
+     "to": "U1",
+     "kind": "extend"
+    },
+    {
+     "from": "F9",
+     "to": "U1",
+     "kind": "extend"
+    },
+    {
+     "from": "M1",
+     "to": "U2",
+     "kind": "extend"
+    }
+   ]
+  },
+  {
+   "name": "umlE1b_usecase_view",
+   "type": "usecase",
+   "direction": "LR",
+   "nodesep": 0.15,
+   "ranksep": 0.6,
+   "nodes": [
+    {
+     "id": "V",
+     "kind": "actor",
+     "name": "Посетитель"
+    },
+    {
+     "id": "U3",
+     "kind": "usecase",
+     "name": "Просмотр карточки объекта"
+    },
+    {
+     "id": "U4",
+     "kind": "usecase",
+     "name": "Обзор цен"
+    },
+    {
+     "id": "C1",
+     "kind": "usecase",
+     "name": "Просмотр галереи снимков"
+    },
+    {
+     "id": "C2",
+     "kind": "usecase",
+     "name": "Просмотр истории цен"
+    },
+    {
+     "id": "C3",
+     "kind": "usecase",
+     "name": "Переход к исходной публикации"
+    },
+    {
+     "id": "F1",
+     "kind": "usecase",
+     "name": "Выбор вида сделки"
+    },
+    {
+     "id": "F2",
+     "kind": "usecase",
+     "name": "Выбор вида жилья"
+    },
+    {
+     "id": "F3",
+     "kind": "usecase",
+     "name": "Выбор региона"
+    }
+   ],
+   "edges": [
+    {
+     "from": "V",
+     "to": "U3",
+     "kind": "assoc"
+    },
+    {
+     "from": "V",
+     "to": "U4",
+     "kind": "assoc"
+    },
+    {
+     "from": "C1",
+     "to": "U3",
+     "kind": "extend"
+    },
+    {
+     "from": "C2",
+     "to": "U3",
+     "kind": "extend"
+    },
+    {
+     "from": "C3",
+     "to": "U3",
+     "kind": "extend"
+    },
+    {
+     "from": "F1",
+     "to": "U4",
+     "kind": "extend"
+    },
+    {
+     "from": "F2",
+     "to": "U4",
+     "kind": "extend"
+    },
+    {
+     "from": "F3",
+     "to": "U4",
+     "kind": "extend"
+    }
+   ]
+  },
+  {
+   "name": "umlE1b_usecase_fav",
+   "type": "usecase",
+   "direction": "LR",
+   "nodesep": 0.15,
+   "ranksep": 0.6,
+   "nodes": [
+    {
+     "id": "V",
+     "kind": "actor",
+     "name": "Посетитель"
+    },
+    {
+     "id": "U5",
+     "kind": "usecase",
+     "name": "Просмотр избранного"
+    },
+    {
+     "id": "U6",
+     "kind": "usecase",
+     "name": "Сравнение объектов"
+    },
+    {
+     "id": "A1",
+     "kind": "usecase",
+     "name": "Сохранение объекта в избранное"
+    },
+    {
+     "id": "A2",
+     "kind": "usecase",
+     "name": "Удаление объекта из избранного"
+    },
+    {
+     "id": "A3",
+     "kind": "usecase",
+     "name": "Добавление объекта в сравнение"
+    },
+    {
+     "id": "A4",
+     "kind": "usecase",
+     "name": "Удаление объекта из сравнения"
+    },
+    {
+     "id": "I1",
+     "kind": "usecase",
+     "name": "Выбор вкладки вида сделки"
+    },
+    {
+     "id": "I2",
+     "kind": "usecase",
+     "name": "Переход в карточку объекта"
+    },
+    {
+     "id": "I3",
+     "kind": "usecase",
+     "name": "Выбор объектов сравнения"
+    },
+    {
+     "id": "I4",
+     "kind": "usecase",
+     "name": "Выбор пары для просмотра"
+    },
+    {
+     "id": "I5",
+     "kind": "usecase",
+     "name": "Задание бюджета"
+    },
+    {
+     "id": "I6",
+     "kind": "usecase",
+     "name": "Выбор критерия"
+    },
+    {
+     "id": "I7",
+     "kind": "usecase",
+     "name": "Подсветка различий"
+    }
+   ],
+   "edges": [
+    {
+     "from": "V",
+     "to": "U5",
+     "kind": "assoc"
+    },
+    {
+     "from": "V",
+     "to": "U6",
+     "kind": "assoc"
+    },
+    {
+     "from": "V",
+     "to": "A1",
+     "kind": "assoc"
+    },
+    {
+     "from": "V",
+     "to": "A2",
+     "kind": "assoc"
+    },
+    {
+     "from": "V",
+     "to": "A3",
+     "kind": "assoc"
+    },
+    {
+     "from": "V",
+     "to": "A4",
+     "kind": "assoc"
+    },
+    {
+     "from": "I1",
+     "to": "U5",
+     "kind": "extend"
+    },
+    {
+     "from": "I2",
+     "to": "U5",
+     "kind": "extend"
+    },
+    {
+     "from": "I3",
+     "to": "U6",
+     "kind": "extend"
+    },
+    {
+     "from": "I4",
+     "to": "U6",
+     "kind": "extend"
+    },
+    {
+     "from": "I5",
+     "to": "U6",
+     "kind": "extend"
+    },
+    {
+     "from": "I6",
+     "to": "U6",
+     "kind": "extend"
+    },
+    {
+     "from": "I7",
+     "to": "U6",
+     "kind": "extend"
+    }
+   ]
+  },
+  {
+   "name": "umlE1c_usecase_operator",
+   "type": "usecase",
+   "direction": "LR",
+   "nodesep": 0.15,
+   "ranksep": 0.6,
+   "nodes": [
+    {
+     "id": "O",
+     "kind": "actor",
+     "name": "Оператор"
+    },
+    {
+     "id": "C1",
+     "kind": "usecase",
+     "name": "Сбор карточки объекта"
+    },
+    {
+     "id": "C2",
+     "kind": "usecase",
+     "name": "Региональный обход"
+    },
+    {
+     "id": "S1",
+     "kind": "usecase",
+     "name": "Указание адреса публикации"
+    },
+    {
+     "id": "S2",
+     "kind": "usecase",
+     "name": "Выбор источника"
+    },
+    {
+     "id": "S3",
+     "kind": "usecase",
+     "name": "Выбор региона"
+    },
+    {
+     "id": "S4",
+     "kind": "usecase",
+     "name": "Выбор вида жилья"
+    },
+    {
+     "id": "S5",
+     "kind": "usecase",
+     "name": "Выбор вида сделки"
+    },
+    {
+     "id": "S6",
+     "kind": "usecase",
+     "name": "Ограничение числа карточек"
+    },
+    {
+     "id": "S7",
+     "kind": "usecase",
+     "name": "Выбор сегмента рынка"
+    },
+    {
+     "id": "P1",
+     "kind": "usecase",
+     "name": "Прохождение проверки на робота"
+    }
+   ],
+   "edges": [
+    {
+     "from": "O",
+     "to": "C1",
+     "kind": "assoc"
+    },
+    {
+     "from": "O",
+     "to": "C2",
+     "kind": "assoc"
+    },
+    {
+     "from": "C1",
+     "to": "S1",
+     "kind": "include"
+    },
+    {
+     "from": "C2",
+     "to": "S2",
+     "kind": "include"
+    },
+    {
+     "from": "C2",
+     "to": "S3",
+     "kind": "include"
+    },
+    {
+     "from": "C2",
+     "to": "S4",
+     "kind": "include"
+    },
+    {
+     "from": "C2",
+     "to": "S5",
+     "kind": "include"
+    },
+    {
+     "from": "S6",
+     "to": "C2",
+     "kind": "extend"
+    },
+    {
+     "from": "S7",
+     "to": "C2",
+     "kind": "extend"
+    },
+    {
+     "from": "P1",
+     "to": "C1",
+     "kind": "extend"
+    },
+    {
+     "from": "P1",
+     "to": "C2",
+     "kind": "extend"
+    }
+   ]
+  },
+  {
+   "name": "umlE1d_usecase_admin",
+   "type": "usecase",
+   "direction": "LR",
+   "nodesep": 0.15,
+   "ranksep": 0.6,
+   "nodes": [
+    {
+     "id": "A",
+     "kind": "actor",
+     "name": "Администратор"
+    },
+    {
+     "id": "A0",
+     "kind": "usecase",
+     "name": "Авторизация администратора"
+    },
+    {
+     "id": "A1",
+     "kind": "usecase",
+     "name": "Управление источниками сбора"
+    },
+    {
+     "id": "A2",
+     "kind": "usecase",
+     "name": "Ведение справочника регионов"
+    },
+    {
+     "id": "A3",
+     "kind": "usecase",
+     "name": "Ведение справочника видов жилья"
+    },
+    {
+     "id": "L1",
+     "kind": "usecase",
+     "name": "Ввод логина"
+    },
+    {
+     "id": "L2",
+     "kind": "usecase",
+     "name": "Ввод пароля"
+    },
+    {
+     "id": "T1",
+     "kind": "usecase",
+     "name": "Включение источника"
+    },
+    {
+     "id": "T2",
+     "kind": "usecase",
+     "name": "Отключение источника"
+    },
+    {
+     "id": "R1",
+     "kind": "usecase",
+     "name": "Добавление региона"
+    },
+    {
+     "id": "R2",
+     "kind": "usecase",
+     "name": "Изменение региона"
+    },
+    {
+     "id": "R3",
+     "kind": "usecase",
+     "name": "Удаление региона"
+    },
+    {
+     "id": "H1",
+     "kind": "usecase",
+     "name": "Добавление вида жилья"
+    },
+    {
+     "id": "H2",
+     "kind": "usecase",
+     "name": "Изменение вида жилья"
+    },
+    {
+     "id": "H3",
+     "kind": "usecase",
+     "name": "Удаление вида жилья"
+    }
+   ],
+   "edges": [
+    {
+     "from": "A",
+     "to": "A0",
+     "kind": "assoc"
+    },
+    {
+     "from": "A",
+     "to": "A1",
+     "kind": "assoc"
+    },
+    {
+     "from": "A",
+     "to": "A2",
+     "kind": "assoc"
+    },
+    {
+     "from": "A",
+     "to": "A3",
+     "kind": "assoc"
+    },
+    {
+     "from": "A0",
+     "to": "L1",
+     "kind": "include"
+    },
+    {
+     "from": "A0",
+     "to": "L2",
+     "kind": "include"
+    },
+    {
+     "from": "T1",
+     "to": "A1",
+     "kind": "extend"
+    },
+    {
+     "from": "T2",
+     "to": "A1",
+     "kind": "extend"
+    },
+    {
+     "from": "R1",
+     "to": "A2",
+     "kind": "extend"
+    },
+    {
+     "from": "R2",
+     "to": "A2",
+     "kind": "extend"
+    },
+    {
+     "from": "R3",
+     "to": "A2",
+     "kind": "extend"
+    },
+    {
+     "from": "H1",
+     "to": "A3",
+     "kind": "extend"
+    },
+    {
+     "from": "H2",
+     "to": "A3",
+     "kind": "extend"
+    },
+    {
+     "from": "H3",
+     "to": "A3",
+     "kind": "extend"
+    }
+   ]
+  },
+  {
+   "name": "umlE4b_class_design",
+   "type": "class",
+   "direction": "TB",
+   "nodesep": 0.4,
+   "ranksep": 1.0,
+   "nodes": [
+    {
+     "id": "Collector",
+     "kind": "class",
+     "name": "Сборщик",
+     "attrs": [],
+     "ops": [
+      "Собрать карточку(адрес публикации)",
+      "Выполнить региональный обход(источники, регион, вид жилья, вид сделки, сегмент)",
+      "Нормализовать сведения(карточка)"
+     ]
+    },
+    {
+     "id": "Matching",
+     "kind": "class",
+     "name": "Сопоставление объявлений",
+     "attrs": [],
+     "ops": [
+      "Принять сведения объявления(сведения)",
+      "Выбрать объект для объявления(сведения)"
+     ]
+    },
+    {
+     "id": "Catalog",
+     "kind": "class",
+     "name": "Каталог",
+     "attrs": [],
+     "ops": [
+      "Отобрать объявления(условия)",
+      "Отсортировать объекты(порядок)",
+      "Сформировать страницу выдачи(номер)"
+     ]
+    },
+    {
+     "id": "Source",
+     "kind": "class",
+     "name": "Источник",
+     "attrs": [
+      [
+       "код",
+       "строка"
+      ],
+      [
+       "включён",
+       "логическое"
+      ]
+     ],
+     "ops": [
+      "Включить источник()",
+      "Отключить источник()"
+     ]
+    },
+    {
+     "id": "Ad",
+     "kind": "class",
+     "name": "Объявление",
+     "attrs": [
+      [
+       "объект",
+       "Объект недвижимости"
+      ],
+      [
+       "источник",
+       "Источник"
+      ],
+      [
+       "идентификатор на площадке",
+       "строка"
+      ],
+      [
+       "адрес публикации",
+       "строка"
+      ],
+      [
+       "вид сделки",
+       "строка"
+      ],
+      [
+       "сегмент рынка",
+       "строка"
+      ],
+      [
+       "описание",
+       "строка"
+      ],
+      [
+       "активно",
+       "логическое"
+      ],
+      [
+       "время наблюдения",
+       "дата и время"
+      ],
+      [
+       "фотографии",
+       "список"
+      ],
+      [
+       "время наблюдения фотографий",
+       "дата и время"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "Property",
+     "kind": "class",
+     "name": "Объект недвижимости",
+     "attrs": [
+      [
+       "регион",
+       "Регион"
+      ],
+      [
+       "вид жилья",
+       "Вид жилья"
+      ],
+      [
+       "адрес",
+       "строка"
+      ],
+      [
+       "широта",
+       "дробное"
+      ],
+      [
+       "долгота",
+       "дробное"
+      ],
+      [
+       "площадь",
+       "дробное"
+      ],
+      [
+       "число комнат",
+       "целое"
+      ],
+      [
+       "этаж",
+       "целое"
+      ],
+      [
+       "этажность",
+       "целое"
+      ],
+      [
+       "площадь участка",
+       "дробное"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "Price",
+     "kind": "class",
+     "name": "Наблюдение цены",
+     "attrs": [
+      [
+       "объявление",
+       "Объявление"
+      ],
+      [
+       "время наблюдения",
+       "дата и время"
+      ],
+      [
+       "цена",
+       "дробное"
+      ],
+      [
+       "вид цены",
+       "строка"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "Region",
+     "kind": "class",
+     "name": "Регион",
+     "attrs": [
+      [
+       "название",
+       "строка"
+      ]
+     ],
+     "ops": [
+      "Добавить регион()",
+      "Изменить регион()",
+      "Удалить регион()"
+     ]
+    },
+    {
+     "id": "PType",
+     "kind": "class",
+     "name": "Вид жилья",
+     "attrs": [
+      [
+       "название",
+       "строка"
+      ]
+     ],
+     "ops": [
+      "Добавить вид жилья()",
+      "Изменить вид жилья()",
+      "Удалить вид жилья()"
+     ]
+    },
+    {
+     "id": "Market",
+     "kind": "class",
+     "name": "Обзор цен",
+     "attrs": [],
+     "ops": [
+      "Рассчитать медианную цену(условия)",
+      "Рассчитать интервал средних 50 % цен(условия)",
+      "Распределить объявления по площадкам(условия)"
+     ]
+    },
+    {
+     "id": "Favorites",
+     "kind": "class",
+     "name": "Избранное",
+     "attrs": [
+      [
+       "объекты",
+       "список"
+      ]
+     ],
+     "ops": [
+      "Добавить объект(вид сделки, объект)",
+      "Удалить объект(вид сделки, объект)"
+     ]
+    },
+    {
+     "id": "Comparison",
+     "kind": "class",
+     "name": "Сравнение",
+     "attrs": [
+      [
+       "объекты",
+       "список"
+      ]
+     ],
+     "ops": [
+      "Добавить объект(вид сделки, объект)",
+      "Удалить объект(вид сделки, объект)",
+      "Выбрать пару(объект, объект)",
+      "Выбрать рекомендуемый вариант(бюджет, критерий)"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "Collector",
+     "to": "Matching",
+     "kind": "dep"
+    },
+    {
+     "from": "Collector",
+     "to": "Source",
+     "kind": "dep"
+    },
+    {
+     "from": "Matching",
+     "to": "Ad",
+     "kind": "dep"
+    },
+    {
+     "from": "Matching",
+     "to": "Property",
+     "kind": "dep"
+    },
+    {
+     "from": "Matching",
+     "to": "Price",
+     "kind": "dep"
+    },
+    {
+     "from": "Catalog",
+     "to": "Property",
+     "kind": "dep"
+    },
+    {
+     "from": "Catalog",
+     "to": "Ad",
+     "kind": "dep"
+    },
+    {
+     "from": "Catalog",
+     "to": "Price",
+     "kind": "dep"
+    },
+    {
+     "from": "Source",
+     "to": "Ad",
+     "kind": "assoc",
+     "m1": "1",
+     "m2": "0..*"
+    },
+    {
+     "from": "Ad",
+     "to": "Property",
+     "kind": "assoc",
+     "m1": "1..*",
+     "m2": "1"
+    },
+    {
+     "from": "Ad",
+     "to": "Price",
+     "kind": "assoc",
+     "m1": "1",
+     "m2": "0..*"
+    },
+    {
+     "from": "Property",
+     "to": "Region",
+     "kind": "assoc",
+     "m1": "0..*",
+     "m2": "1"
+    },
+    {
+     "from": "Property",
+     "to": "PType",
+     "kind": "assoc",
+     "m1": "0..*",
+     "m2": "1"
+    },
+    {
+     "from": "Market",
+     "to": "Ad",
+     "kind": "dep"
+    },
+    {
+     "from": "Market",
+     "to": "Price",
+     "kind": "dep"
+    },
+    {
+     "from": "Favorites",
+     "to": "Property",
+     "kind": "dep"
+    },
+    {
+     "from": "Comparison",
+     "to": "Property",
+     "kind": "dep"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+@startuml
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 11
+skinparam dpi 300
+skinparam ArrowColor #000000
+skinparam ArrowThickness 0.8
+skinparam ArrowFontName "Arial"
+skinparam ArrowFontSize 10
+skinparam ArrowFontStyle plain
+skinparam RoundCorner 8
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
+<style>
+diamond {
+  BackgroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.8
+}
+</style>
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 0.8
+  StartColor #000000
+  EndColor #000000
+  FontSize 11
+  AttributeFontSize 11
+}
+
+
+
+[*] --> Index
+
+state "<b>Главная страница</b>\n<b>служебного интерфейса</b>" as Index {
+  Index : entry/Отобразить разделы источников,
+  Index : регионов и видов жилья
+}
+
+state "<b>Список источников</b>" as Sources {
+  Sources : entry/Отобразить площадки
+  Sources : и признак включения
+}
+
+state "<b>Изменение источника</b>" as SourceEdit {
+  SourceEdit : entry/Отобразить форму источника
+  SourceEdit : do/Установить или снять
+  SourceEdit : признак включения
+}
+
+state "<b>Список записей</b>\n<b>справочника</b>" as RefList {
+  RefList : entry/Отобразить регионы или виды жилья
+}
+
+state "<b>Редактирование записи</b>" as RefEdit {
+  RefEdit : entry/Отобразить форму записи
+  RefEdit : do/Ввести название
+}
+
+state "<b>Подтверждение</b>\n<b>удаления</b>" as RefDelete {
+  RefDelete : entry/Отобразить запрос подтверждения
+}
+
+
+Index --> Sources : [Выбран раздел источников]
+Sources --> SourceEdit : [Выбран источник]
+SourceEdit --> Sources : [Нажата кнопка "Сохранить"]
+Index --> RefList : [Выбран раздел справочника]
+RefList --> RefEdit : [Нажата кнопка "Добавить" или\nвыбрана запись]
+RefEdit --> RefList : [Нажата кнопка "Сохранить"]
+RefEdit --> RefDelete : [Нажата кнопка "Удалить"]
+RefDelete --> RefList : [Нажата кнопка "Да, я уверен",\nзапись не используется и сбор\nне выполняется]/Удалить запись
+RefDelete --> RefList : [Нажата кнопка "Да, я уверен",\nзапись используется или идёт\nсбор]/Вывести сообщение об\nотказе
+RefDelete --> RefEdit : [Нажата кнопка "Нет, отменить\nи вернуться к выбору"]
+Sources --> Index : [Выбрана главная страница]
+RefList --> Index : [Выбрана главная страница]
+@enduml

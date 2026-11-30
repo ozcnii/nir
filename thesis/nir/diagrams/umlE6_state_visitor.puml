@@ -1,0 +1,96 @@
+@startuml
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 11
+skinparam dpi 300
+skinparam ArrowColor #000000
+skinparam ArrowThickness 0.8
+skinparam ArrowFontName "Arial"
+skinparam ArrowFontSize 10
+skinparam ArrowFontStyle plain
+skinparam RoundCorner 8
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
+<style>
+diamond {
+  BackgroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.8
+}
+</style>
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 0.8
+  StartColor #000000
+  EndColor #000000
+  FontSize 11
+  AttributeFontSize 11
+}
+
+
+
+[*] --> List
+
+state "<b>Поиск: список</b>" as List {
+  List : entry/Отобразить страницу "Поиск недвижимости"
+  List : do/Отобрать объекты по условиям
+  List : Изменение условий/Обновить список
+  List : "Сбросить"/Очистить условия,
+  List : кроме вида сделки
+  List : "В избранное", "В сравнение"/
+  List : Добавить объект в список
+}
+
+state "<b>Поиск: карта</b>" as Map {
+  Map : entry/Отобразить страницу "Поиск по карте"
+  Map : do/Показать объекты с координатами
+  Map : Перемещение карты/Показать
+  Map : объекты видимой области
+}
+
+state "<b>Карточка объекта</b>" as Card {
+  Card : entry/Отобразить предложения площадок,
+  Card : галерею снимков и историю цен
+  Card : Нажата кнопка "В избранное"/Сохранить объект
+  Card : Нажата кнопка "В сравнение"/Добавить объект в сравнение
+}
+
+state "<b>Обзор цен</b>" as Market {
+  Market : entry/Отобразить сводку цен
+  Market : Изменение условий/Пересчитать сводку
+}
+
+state "<b>Избранное</b>" as Fav {
+  Fav : entry/Отобразить сохранённые объекты по видам сделки
+  Fav : Нажата кнопка "Убрать"/Удалить объект из избранного
+}
+
+state "<b>Сравнение</b>" as Cmp {
+  Cmp : entry/Отобразить таблицу сравнения
+  Cmp : "Подсветить различия"/
+  Cmp : Выделить различия
+  Cmp : Заданы бюджет и критерий/
+  Cmp : Отметить рекомендуемый вариант
+}
+
+List --> Map : [Нажата кнопка "Карта"]
+Map --> List : [Нажата ссылка "Список"]
+List --> Card : [Выбран объект]
+Map --> Card : [Выбран объект]
+Card --> Map : [Нажата ссылка "Назад на\nкарту", карточка открыта с\nкарты]
+List --> Market : [Нажата кнопка "Обзор цен"]
+Market --> List : [Нажата кнопка "Открыть этот\nсрез в каталоге"]
+List --> Fav : [Нажата кнопка "Избранное"]
+Fav --> Card : [Выбран объект]
+Card --> Fav : [Нажата ссылка "Назад в\nизбранное", карточка открыта\nиз избранного]
+List --> Cmp : [Нажата кнопка "Сравнение"]
+Cmp --> Card : [Выбран объект]
+Card --> Cmp : [Нажата ссылка "Назад в\nсравнение", карточка открыта\nиз сравнения]
+Card --> [*] : [Выбрана ссылка площадки]
+Card --> List : [Нажата кнопка "Поиск"]
+Fav --> List : [Нажата кнопка "Поиск"]
+Cmp --> List : [Нажата кнопка "Поиск"]
+@enduml
