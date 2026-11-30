@@ -82,6 +82,8 @@ class Property(models.Model):
 
     class Meta:
         db_table = "properties"
+        verbose_name = "объект недвижимости"
+        verbose_name_plural = "объекты недвижимости"
         constraints = [
             models.CheckConstraint(
                 condition=Q(latitude__isnull=True, longitude__isnull=True)
@@ -119,6 +121,9 @@ class Property(models.Model):
                 name="property_floor_within_building",
             ),
         ]
+
+    def __str__(self) -> str:
+        return self.address or f"Объект {self.pk}"
 
 
 class DealType(models.TextChoices):

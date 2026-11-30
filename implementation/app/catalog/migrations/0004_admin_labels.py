@@ -10,6 +10,13 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.AlterModelOptions(
+            name="property",
+            options={
+                "verbose_name": "объект недвижимости",
+                "verbose_name_plural": "объекты недвижимости",
+            },
+        ),
+        migrations.AlterModelOptions(
             name="propertytype",
             options={"verbose_name": "вид жилья", "verbose_name_plural": "виды жилья"},
         ),
