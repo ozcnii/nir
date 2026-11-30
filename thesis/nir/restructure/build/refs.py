@@ -13,7 +13,7 @@ D = "(дата обращения: 30.11.2026)."
 OLD = {}  # заполняется из old_refs.txt (номер -> описание без номера)
 
 REG = {
- "ARCH": f"ISO/IEC/IEEE 42010:2011. Systems and software engineering – Architecture description [Электронный ресурс]. URL: https://www.iso.org/standard/50508.html {D}",
+ "ARCH": f"ISO/IEC/IEEE 42010:2011. Systems and software engineering – Architecture description (заменён ISO/IEC/IEEE 42010:2022) [Электронный ресурс]. URL: https://www.iso.org/standard/50508.html {D}",
  "SRC": f"Исходный код и руководство проекта [Электронный ресурс]. URL: https://github.com/ozcnii/nir/tree/main/implementation {D}",
  "STRUCT": f"Структурный подход к проектированию ИС [Электронный ресурс]. URL: http://citforum.ru/database/case/glava2_1.shtml {D}",
  "ISO24765": f"ISO/IEC/IEEE 24765:2017. Systems and software engineering – Vocabulary [Электронный ресурс]. URL: https://www.iso.org/obp/ui/#iso:std:iso-iec-ieee:24765:ed-2:v1:en {D}",
@@ -50,9 +50,9 @@ REG = {
  "GOLD": "old:35", "METHODS": "old:36", "USER": "old:37",
 }
 
-ASSIGN = """ARCH SRC STRUCT ISO24765 PROTO STARUML BOOCH ZEL ZEL ZEL KGSU ITGOST ACAD SEQ SEQ SUSU SUSU
-GOST19701 GOST28806 PY JS DJANGO PW LEAFLET TANEN KERNEL DEBLTS VSCODE DATE PGABOUT PSYCOPG
-IMPL COMP DEPLOY DEPLOY PHYS DEBREQ DEBREQ WIN11 WIN11
+ASSIGN = """ARCH SRC STRUCT ISO24765 PROTO STARUML BOOCH ZEL ZEL ZEL KGSU ITGOST ACAD SEQ SEQ DATE DATE
+GOST19701 GOST28806 PY JS DJANGO PW LEAFLET TANEN TANEN DEBLTS VSCODE DATE PGABOUT PSYCOPG
+IMPL COMP BOOCH BOOCH PHYS DEBREQ DEBREQ WIN11 WIN11
 PROT PROT UI PROT CI CORPUS CORPUS GOLD GOLD METHODS METHODS METHODS METHODS USER USER
 PROT GOLD METHODS CI+METHODS METHODS METHODS METHODS USER USER USER""".split()
 FILES = ["ch02-design.md", "ch03-implementation.md", "appendix-v.md"]

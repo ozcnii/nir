@@ -1,0 +1,234 @@
+#!/usr/bin/env python3
+"""Сборка отчёта НИР из markdown-разделов на основе оформления итоговой редакции.
+
+Запуск из thesis/nir/restructure/build: bash make.sh
+Содержание статическое: страницы заголовков берутся из PDF предыдущего прохода (pages.json).
+"""
+import copy, json, re, subprocess, sys
+from pathlib import Path
+
+import docx
+from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docxcompose.composer import Composer
+
+HERE = Path(__file__).resolve().parent
+RS = HERE.parent                      # thesis/nir/restructure
+NIR = RS.parent                       # thesis/nir
+TEMPLATE = NIR / "Отчёт НИР — 7 семестр (итоговая редакция).docx"
+OUT = HERE / "out"
+PARTS = ["ch01-intro.md", "ch02-design.md", "ch03-implementation.md", "conclusion.md",
+         "references.md", "appendix-a.md", "appendix-b.md", "appendix-v.md"]
+STOPS = ("\n## Служебные примечания", "\n---\n")
+# Новые ссылки в столбце «Результат» задания (согласовано владельцем 30.11.2026).
+ASSIGNMENT = {
+    "(глава 3, приложение А)": "(подразделы 2.5, 2.6 и 3.2, приложение Б)",
+    "(главы 3 и 4, приложения Б и В)": "(главы 2 и 3)",
+    "(разделы 4.2 и 5.1, приложение В)": "(подраздел 3.5, приложения А и В)",
+    "(главы 2 и 5, приложение Г)": "(подраздел 3.5, приложение В)",
+}
+
+
+def body_markdown() -> str:
+    chunks = []
+    for name in PARTS:
+        s = (RS / name).read_text()
+        cut = min([s.find(x) for x in STOPS if s.find(x) > 0] or [len(s)])
+        chunks.append(s[:cut].strip())
+    return "\n\n".join(chunks) + "\n"
+
+
+def front_document(entries) -> docx.Document:
+    d = docx.Document(str(TEMPLATE))
+    body = d.element.body
+    toc = next(p for p in d.paragraphs if p.style.name == "Structural" and p.text.strip() == "СОДЕРЖАНИЕ")
+    el = toc._p.getnext()
+    while el is not None and el.tag != qn("w:sectPr"):
+        nxt = el.getnext()
+        body.remove(el)
+        el = nxt
+    anchor = toc._p
+    for level, title, page in entries:
+        p = d.add_paragraph(style=f"toc {level}")
+        p.add_run(f"{title}\t{page}")
+        anchor.addnext(p._p)
+        anchor = p._p
+    hits = 0
+    for t in d.tables:
+        for row in t.rows:
+            for cell in row.cells:
+                for p in cell.paragraphs:
+                    for old, new in ASSIGNMENT.items():
+                        if old in p.text:
+                            text = p.text.replace(old, new)
+                            for r in p.runs[1:]:
+                                r._r.getparent().remove(r._r)
+                            p.runs[0].text = text
+                            hits += 1
+    assert hits == len(ASSIGNMENT), hits
+    used = {v for el in body.iter() for k, v in el.attrib.items() if k == qn("r:embed") or k == qn("r:id")}
+    for rid, rel in list(d.part.rels.items()):
+        if rel.reltype.endswith("/image") and rid not in used:
+            del d.part.rels[rid]
+    return d
+
+
+def shrink_media(path: Path, max_width: int = 1800) -> None:
+    """Уменьшает PNG шире max_width внутри DOCX (печать 16 см ≈ 285 dpi)."""
+    import io, zipfile
+    from PIL import Image
+    src = zipfile.ZipFile(path)
+    tmp = path.with_suffix(".tmp")
+    with zipfile.ZipFile(tmp, "w", zipfile.ZIP_DEFLATED) as dst:
+        for item in src.infolist():
+            data = src.read(item.filename)
+            if item.filename.startswith("word/media/") and item.filename.endswith(".png"):
+                im = Image.open(io.BytesIO(data))
+                if im.width > max_width:
+                    im = im.resize((max_width, round(im.height * max_width / im.width)), Image.LANCZOS)
+                    buf = io.BytesIO(); im.save(buf, "PNG", optimize=True); data = buf.getvalue()
+            dst.writestr(item, data)
+    src.close()
+    tmp.replace(path)
+
+
+def set_style(p, name):
+    p.style = p.part.document.styles[name]
+
+
+def no_indent(p, align=None):
+    pf = p.paragraph_format
+    pf.first_line_indent = 0
+    pf.left_indent = 0
+    if align is not None:
+        p.alignment = align
+
+
+def outline_body_text(p):
+    ppr = p._p.get_or_add_pPr()
+    lvl = OxmlElement("w:outlineLvl"); lvl.set(qn("w:val"), "9")
+    ppr.append(lvl)
+
+
+def table_borders(tbl):
+    tblPr = tbl._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        b = OxmlElement(f"w:{side}")
+        b.set(qn("w:val"), "single"); b.set(qn("w:sz"), "4"); b.set(qn("w:space"), "0"); b.set(qn("w:color"), "000000")
+        borders.append(b)
+    for old in tblPr.findall(qn("w:tblBorders")):
+        tblPr.remove(old)
+    tblPr.append(borders)
+
+
+def format_body(d: docx.Document) -> None:
+    styles = {s.name for s in d.styles}
+    in_appendix = False
+    for p in d.paragraphs:
+        name, text = p.style.name, p.text.strip()
+        if name.startswith("Heading"):
+            level = int(name.split()[-1])
+            if level == 1 and not re.match(r"\d+ ", text):
+                upper = text.upper()
+                if upper.startswith("ПРИЛОЖЕНИЕ"):
+                    in_appendix = True
+                    head, _, title = text.partition(". ")
+                    for r in p.runs[1:]:
+                        r._r.getparent().remove(r._r)
+                    p.runs[0].text = head.upper()
+                    p.runs[0].add_break()
+                    p.runs[0].add_text(title)
+                else:
+                    for r in p.runs[1:]:
+                        r._r.getparent().remove(r._r)
+                    p.runs[0].text = upper
+                set_style(p, "Structural")
+            elif in_appendix:
+                outline_body_text(p)
+            continue
+        if name in ("Body Text", "First Paragraph", "Compact"):
+            set_style(p, "Normal")
+        if re.match(r"(Таблица|Листинг) [\dА-Я]", text) and " – " in text[:20]:
+            set_style(p, "Table Caption")
+            p.paragraph_format.keep_with_next = True
+        elif name in ("Image Caption",) or re.match(r"Рисунок [\dА-Я.]+ – ", text) and not p._p.findall(".//" + qn("w:drawing")):
+            set_style(p, "Figure Caption")
+        elif p._p.findall(".//" + qn("w:drawing")):
+            set_style(p, "Figure Image")
+            p.paragraph_format.keep_with_next = True
+        elif name == "Source Code" and "Source Code" in styles:
+            no_indent(p, WD_ALIGN_PARAGRAPH.LEFT)
+    for t in d.tables:
+        t.style = d.styles["Table Grid"]
+        table_borders(t)
+        for row in t.rows:
+            for cell in row.cells:
+                for cp in cell.paragraphs:
+                    set_style(cp, "Table Cell") if "Table Cell" in styles else no_indent(cp, WD_ALIGN_PARAGRAPH.LEFT)
+
+
+def dash_bullets(d: docx.Document) -> None:
+    numbering = d.part.numbering_part.element
+    for lvl in numbering.iter(qn("w:lvl")):
+        fmt = lvl.find(qn("w:numFmt"))
+        txt = lvl.find(qn("w:lvlText"))
+        if fmt is not None and fmt.get(qn("w:val")) == "bullet" and txt is not None:
+            txt.set(qn("w:val"), "–")
+            rpr = lvl.find(qn("w:rPr"))
+            if rpr is not None:
+                lvl.remove(rpr)
+
+
+def toc_headings(d):
+    res = []
+    for p in d.paragraphs:
+        name = p.style.name
+        if p._p.pPr is not None and p._p.pPr.find(qn("w:outlineLvl")) is not None:
+            continue
+        if name == "Structural":
+            parts = [x.strip() for x in p.text.split("\n") if x.strip()]
+            res.append((1, ". ".join(parts)))
+        elif name.startswith("Heading "):
+            res.append((int(name.split()[-1]), p.text.strip()))
+    return res
+
+
+def template_heading_ids(d: docx.Document) -> None:
+    """Pandoc ставит заголовкам стили Heading1–3; в шаблоне им соответствуют стили с id 1–3.
+    Ссылки на стили, которых нет в шаблоне (например, Compact у пунктов списков), удаляются."""
+    ids = {s.style_id for s in d.styles}
+    for el in list(d.element.body.iter(qn("w:pStyle"))):
+        val = el.get(qn("w:val"))
+        if val in ("Heading1", "Heading2", "Heading3") and val[-1] in ids:
+            el.set(qn("w:val"), val[-1])
+        elif val not in ids:
+            el.getparent().remove(el)
+
+
+def main() -> None:
+    OUT.mkdir(exist_ok=True)
+    md = OUT / "body.md"
+    md.write_text(body_markdown())
+    raw = OUT / "body-raw.docx"
+    subprocess.run(["pandoc", str(md), "-f", "markdown+subscript", "--resource-path", str(RS),
+                    "--reference-doc", str(TEMPLATE), "--syntax-highlighting=none", "-o", str(raw)], check=True)
+    body = docx.Document(str(raw))
+    format_body(body)
+    dash_bullets(body)
+    template_heading_ids(body)
+    body.save(str(OUT / "body.docx"))
+    pages = json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
+    entries = [(1, "ЗАДАНИЕ ПО ПРАКТИКЕ", 2)] + [(lvl, t, pages.get(t, 0)) for lvl, t in toc_headings(body)]
+    (OUT / "headings.json").write_text(json.dumps(toc_headings(body), ensure_ascii=False, indent=1))
+    front = front_document(entries)
+    composer = Composer(front)
+    composer.append(docx.Document(str(OUT / "body.docx")))
+    composer.save(str(OUT / "report.docx"))
+    shrink_media(OUT / "report.docx")
+    print("built", OUT / "report.docx")
+
+
+if __name__ == "__main__":
+    main()

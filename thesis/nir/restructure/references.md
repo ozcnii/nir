@@ -47,7 +47,7 @@
 
 23 Restate. Цена продажи квартир в Ростове-на-Дону [Электронный ресурс]. URL: https://rostov-na-donu.restate.ru/graph/ (дата обращения: 24.11.2026).
 
-24 ISO/IEC/IEEE 42010:2011. Systems and software engineering – Architecture description [Электронный ресурс]. URL: https://www.iso.org/standard/50508.html (дата обращения: 30.11.2026).
+24 ISO/IEC/IEEE 42010:2011. Systems and software engineering – Architecture description (заменён ISO/IEC/IEEE 42010:2022) [Электронный ресурс]. URL: https://www.iso.org/standard/50508.html (дата обращения: 30.11.2026).
 
 25 Исходный код и руководство проекта [Электронный ресурс]. URL: https://github.com/ozcnii/nir/tree/main/implementation (дата обращения: 30.11.2026).
 
@@ -71,56 +71,50 @@
 
 35 Диаграмма последовательности [Электронный ресурс] // Википедия. URL: https://ru.wikipedia.org/wiki/Диаграмма_последовательности (дата обращения: 30.11.2026).
 
-36 Основные понятия баз данных [Электронный ресурс]. URL: http://inf.susu.ac.ru/Klinachev/lc_sga_26.htm (дата обращения: 30.11.2026).
+36 ГОСТ 19.701-90 (ИСО 5807-85). Единая система программной документации. Схемы алгоритмов, программ, данных и систем. Обозначения условные и правила выполнения [Текст]. – Введ. 1992-01-01.
 
-37 ГОСТ 19.701-90 (ИСО 5807-85). Единая система программной документации. Схемы алгоритмов, программ, данных и систем. Обозначения условные и правила выполнения [Текст]. – Введ. 1992-01-01.
+37 ГОСТ 28806-90. Качество программных средств. Термины и определения [Текст]. – Москва : Издательство стандартов, 1990. – 12 с.
 
-38 ГОСТ 28806-90. Качество программных средств. Термины и определения [Текст]. – Москва : Издательство стандартов, 1990. – 12 с.
+38 Python 3.13 Documentation [Электронный ресурс]. URL: https://docs.python.org/3.13/ (дата обращения: 30.11.2026).
 
-39 Python 3.13 Documentation [Электронный ресурс]. URL: https://docs.python.org/3.13/ (дата обращения: 30.11.2026).
+39 JavaScript [Электронный ресурс] // MDN Web Docs. URL: https://developer.mozilla.org/ru/docs/Web/JavaScript (дата обращения: 30.11.2026).
 
-40 JavaScript [Электронный ресурс] // MDN Web Docs. URL: https://developer.mozilla.org/ru/docs/Web/JavaScript (дата обращения: 30.11.2026).
+40 Django. Руководство версии 5.2 [Электронный ресурс]. URL: https://docs.djangoproject.com/en/5.2/topics/ (дата обращения: 24.11.2026).
 
-41 Django. Руководство версии 5.2 [Электронный ресурс]. URL: https://docs.djangoproject.com/en/5.2/topics/ (дата обращения: 24.11.2026).
+41 Playwright для Python. Документация [Электронный ресурс]. URL: https://playwright.dev/python/docs/intro (дата обращения: 30.11.2026).
 
-42 Playwright для Python. Документация [Электронный ресурс]. URL: https://playwright.dev/python/docs/intro (дата обращения: 30.11.2026).
+42 Leaflet – a JavaScript library for interactive maps [Электронный ресурс]. URL: https://leafletjs.com/ (дата обращения: 30.11.2026).
 
-43 Leaflet – a JavaScript library for interactive maps [Электронный ресурс]. URL: https://leafletjs.com/ (дата обращения: 30.11.2026).
+43 Таненбаум, Э. Современные операционные системы [Текст] / Э. Таненбаум, Х. Бос. – 4-е изд. – Санкт-Петербург : Питер, 2015. – 1120 с.
 
-44 Таненбаум, Э. Современные операционные системы [Текст] / Э. Таненбаум, Х. Бос. – 4-е изд. – Санкт-Петербург : Питер, 2015. – 1120 с.
+44 Debian Long Term Support [Электронный ресурс] // Debian Wiki. URL: https://wiki.debian.org/LTS (дата обращения: 30.11.2026).
 
-45 The Linux Kernel Archives [Электронный ресурс]. URL: https://www.kernel.org/ (дата обращения: 30.11.2026).
+45 Why did we build Visual Studio Code? [Электронный ресурс]. URL: https://code.visualstudio.com/docs/editor/whyvscode (дата обращения: 30.11.2026).
 
-46 Debian Long Term Support [Электронный ресурс] // Debian Wiki. URL: https://wiki.debian.org/LTS (дата обращения: 30.11.2026).
+46 PostgreSQL: About [Электронный ресурс]. URL: https://www.postgresql.org/about/ (дата обращения: 30.11.2026).
 
-47 Why did we build Visual Studio Code? [Электронный ресурс]. URL: https://code.visualstudio.com/docs/editor/whyvscode (дата обращения: 30.11.2026).
+47 Psycopg 3 – PostgreSQL database adapter for Python [Электронный ресурс]. URL: https://www.psycopg.org/psycopg3/docs/ (дата обращения: 30.11.2026).
 
-48 PostgreSQL: About [Электронный ресурс]. URL: https://www.postgresql.org/about/ (дата обращения: 30.11.2026).
+48 Диаграммы реализации [Электронный ресурс] // Студопедия. URL: https://studopedia.ru/7_19215_diagrammi-realizatsii.html (дата обращения: 30.11.2026).
 
-49 Psycopg 3 – PostgreSQL database adapter for Python [Электронный ресурс]. URL: https://www.psycopg.org/psycopg3/docs/ (дата обращения: 30.11.2026).
+49 Диаграмма компонентов [Электронный ресурс]. URL: https://sites.google.com/site/anisimovkhv/learning/pris/lecture/tema15/tema15_2 (дата обращения: 30.11.2026).
 
-50 Диаграммы реализации [Электронный ресурс] // Студопедия. URL: https://studopedia.ru/7_19215_diagrammi-realizatsii.html (дата обращения: 30.11.2026).
+50 Физические модели данных [Электронный ресурс]. URL: https://studfile.net/preview/2556063/page:21/ (дата обращения: 30.11.2026).
 
-51 Диаграмма компонентов [Электронный ресурс]. URL: https://sites.google.com/site/anisimovkhv/learning/pris/lecture/tema15/tema15_2 (дата обращения: 30.11.2026).
+51 Debian GNU/Linux Installation Guide. Meeting Minimum Hardware Requirements [Электронный ресурс]. URL: https://www.debian.org/releases/bookworm/amd64/ch03s04.en.html (дата обращения: 30.11.2026).
 
-52 Диаграмма развёртывания (deployment diagram) [Электронный ресурс]. URL: http://khpi-iip.mipk.kharkiv.edu/library/case/leon/gl11/gl11.html (дата обращения: 30.11.2026).
+52 Windows 11. Характеристики и системные требования [Электронный ресурс]. URL: https://www.microsoft.com/ru-ru/windows/windows-11-specifications (дата обращения: 30.11.2026).
 
-53 Физические модели данных [Электронный ресурс]. URL: https://studfile.net/preview/2556063/page:21/ (дата обращения: 30.11.2026).
+53 Протокол функциональной приёмки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/blob/f2564243eeb55e04113fa39ba95770f7e5248feb/bachelor-thesis/ACCEPTANCE-7.1-RESULTS.md (дата обращения: 24.11.2026).
 
-54 Debian GNU/Linux Installation Guide. Meeting Minimum Hardware Requirements [Электронный ресурс]. URL: https://www.debian.org/releases/bookworm/amd64/ch03s04.en.html (дата обращения: 30.11.2026).
+54 Проверки обновлённого каталога и карточки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/actions/runs/45257724842 (дата обращения: 24.11.2026).
 
-55 Windows 11. Характеристики и системные требования [Электронный ресурс]. URL: https://www.microsoft.com/ru-ru/windows/windows-11-specifications (дата обращения: 30.11.2026).
+55 CI интегрированной версии 4e65ec1 [Электронный ресурс]. URL: https://github.com/ozcnii/nir/actions/runs/46206332052 (дата обращения: 29.11.2026).
 
-56 Протокол функциональной приёмки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/blob/f2564243eeb55e04113fa39ba95770f7e5248feb/bachelor-thesis/ACCEPTANCE-7.1-RESULTS.md (дата обращения: 24.11.2026).
+56 Сбор корпуса [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/37 (дата обращения: 24.11.2026).
 
-57 Проверки обновлённого каталога и карточки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/actions/runs/45257724842 (дата обращения: 24.11.2026).
+57 Эталон и разбиение корпуса [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/38 (дата обращения: 24.11.2026).
 
-58 CI интегрированной версии 4e65ec1 [Электронный ресурс]. URL: https://github.com/ozcnii/nir/actions/runs/46206332052 (дата обращения: 29.11.2026).
+58 Сравнение методов сопоставления [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/39 (дата обращения: 24.11.2026).
 
-59 Сбор корпуса [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/37 (дата обращения: 24.11.2026).
-
-60 Эталон и разбиение корпуса [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/38 (дата обращения: 24.11.2026).
-
-61 Сравнение методов сопоставления [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/39 (дата обращения: 24.11.2026).
-
-62 Результаты пользовательской проверки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/40 (дата обращения: 29.11.2026).
+59 Результаты пользовательской проверки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/40 (дата обращения: 29.11.2026).
