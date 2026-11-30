@@ -38,7 +38,7 @@ for i, ls in enumerate(pages):
             print(f"с. {i+1}: пустота {gap:.1f} см перед рисунком"); problems += 1
 if len(sys.argv) > 2:
     other = pymupdf.open(sys.argv[2])
-    norm = lambda pg: re.sub(r"\s+|@@[^@]*@@", "", pg.get_text())
+    norm = lambda pg: re.sub(r"@@[^@]*@@", "", re.sub(r"\s+", "", pg.get_text()))
     if len(other) != len(doc):
         print(f"число страниц отличается: {len(doc)} и {len(other)}"); problems += 1
     for i, (a, b) in enumerate(zip(doc, other)):
