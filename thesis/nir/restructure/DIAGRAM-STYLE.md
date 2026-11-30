@@ -71,3 +71,8 @@ rsvg-convert -z 3 -b white /tmp/<имя>.svg -o thesis/nir/diagrams/<имя>.png
 Снимки экранных форм главы 3 (рисунки 32–41) снимаются с запущенной системы скриптом
 `scripts/screens-ch3.mjs` в `thesis/nir/diagrams/ch3/`; рисунок 33 – `screen_card.png` (снят ранее:
 в текущих данных нет объекта с объявлениями нескольких площадок).
+
+Выгрузки всех диаграмм в SVG (по одной на рисунок, исходник PNG) лежат в `staruml/svg/`;
+обновляются командой `StarUML image <модель>.mdj -f svg -s "@Diagram" -o "svg/<%=element.name%>.svg"`
+(диаграмма последовательности выгружается под именем «Поиск жилья» и переименовывается в
+`umlE7_sequence_search.svg`).
