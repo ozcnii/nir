@@ -125,7 +125,7 @@ def build_collect():
 
 # ------------------------------------------------------------- рисунок 33: обход источника
 def build_source():
-    c = Chart(); Xc = 400
+    c = Chart(); Xc = 270
     end = column(c, Xc, 20, 30, [
         ('start', 'term', 150, 42, 'Начало'),
         ('in', 'io', 360, 60, 'Ввести источник, область сбора', 'и известные объявления'),
@@ -142,8 +142,8 @@ def build_source():
         ('finish', 'term', 150, 42, 'Конец'),
     ])
     c.N['recheck']['t'] = ['Перепроверить известные', 'объявления, не найденные', 'в выдаче']; c.N['recheck']['h'] = 70
-    c.node('flag', 'rect', 700, c.y('full'), 220, 60, 'Снять признак', 'полноты обхода')
-    c.node('skip', 'rect', 700, c.y('pass'), 220, 60, 'Учесть пропуск', 'карточки')
+    c.node('flag', 'rect', 570, c.y('full'), 220, 60, 'Снять признак', 'полноты обхода')
+    c.node('skip', 'rect', 570, c.y('pass'), 220, 60, 'Учесть пропуск', 'карточки')
     for a, b in [('start', 'in'), ('in', 'page'), ('page', 'full'), ('card', 'read'), ('read', 'ok'), ('ok', 'pass'),
                  ('next', 'compl'), ('compl', 'recheck'), ('out', 'finish')]:
         c.down(a, b)
@@ -152,27 +152,27 @@ def build_source():
     c.line([(c.x('flag'), c.b('flag')), (c.x('flag'), ycard)])
     c.line([(Xc, c.b('full')), (Xc, c.t('card'))])
     c.label(c.r('full') + 6, c.y('full') - 7, 'нет'); c.label(Xc + 8, c.b('full') + 17, 'да')
-    XLc = 160; ynext = c.t('next') - 24
+    XLc = 30; ynext = c.t('next') - 24
     c.line([(c.l('card'), c.y('card')), (XLc, c.y('card')), (XLc, ynext), (Xc, ynext), (Xc, c.t('next'))], True)
     c.label(c.l('card') - 32, c.y('card') - 7, 'нет'); c.label(Xc + 8, c.b('card') + 17, 'да')
     c.line([(c.r('ok'), c.y('ok')), (c.x('skip'), c.y('ok')), (c.x('skip'), c.t('skip'))], True)
     c.label(c.r('ok') + 6, c.y('ok') - 7, 'нет'); c.label(Xc + 8, c.b('ok') + 17, 'да')
-    Xr1 = 850; yl = c.b('pass') + 18
+    Xr1 = 720; yl = c.b('pass') + 18
     c.line([(Xc, c.b('pass')), (Xc, yl), (Xr1, yl), (Xr1, ycard), (Xc, ycard)], True)
     c.line([(c.x('skip'), c.b('skip')), (c.x('skip'), yl)])
-    Xr2 = 890; ypage = c.t('page') - 15
+    Xr2 = 760; ypage = c.t('page') - 15
     c.line([(c.r('next'), c.y('next')), (Xr2, c.y('next')), (Xr2, ypage), (Xc, ypage)], True)
     c.label(c.r('next') + 6, c.y('next') - 7, 'да'); c.label(Xc + 8, c.b('next') + 17, 'нет')
-    yo = c.t('out') - 18; Xr3 = 700
+    yo = c.t('out') - 18; Xr3 = 570
     c.line([(c.r('compl'), c.y('compl')), (Xr3, c.y('compl')), (Xr3, yo), (Xc, yo)], True)
     c.line([(Xc, c.b('recheck')), (Xc, c.t('out'))], True)
     c.label(c.r('compl') + 6, c.y('compl') - 7, 'нет'); c.label(Xc + 8, c.b('compl') + 17, 'да')
-    c.save('alg_source', 920, int(end) + 10)
+    c.save('alg_source', 790, int(end) + 10)
 
 
 # ------------------------------------------------------------- рисунок 34: приём объявления
 def build_accept():
-    c = Chart(); Xc = 530; XR = 880; XL = 232; XF = 62
+    c = Chart(); Xc = 580; XR = 930; XL = 282; XF = 78
     end = column(c, Xc, 20, 26, [
         ('start', 'term', 150, 42, 'Начало'),
         ('in', 'io', 330, 52, 'Ввести сведения объявления'),
@@ -210,7 +210,7 @@ def build_accept():
     c.label(Xc + 8, c.b('d5') + 17, 'нет')
     c.node('k1', 'dia', XL, c.y('d6'), 220, 96, 'Объявление', 'известно?')
     c.node('k2', 'rect', XL, c.y('ch'), 204, 80, 'Отметить объявление', 'неактивным, обновить', 'время наблюдения')
-    c.node('k3', 'rect', XF, c.y('ch'), 110, 80, 'Результат', '«не', 'найдено»')
+    c.node('k3', 'rect', XF, c.y('ch'), 146, 56, 'Результат', '«не найдено»')
     c.node('ck2', 'conn', XL, c.b('k2') + 36, 32, 32, '1')
     c.node('ck3', 'conn', XF, c.b('k3') + 36, 32, 32, '1')
     c.line([(c.l('d5'), c.y('d5')), (XL, c.y('d5')), (XL, c.t('k1'))], True)
@@ -226,7 +226,7 @@ def build_accept():
     yo = c.t('out') - 20
     c.line([(Xc, c.b('p6')), (Xc, c.t('out'))], True)
     c.line([(XR - 100, c.b('cin')), (XR - 100, yo), (Xc, yo)], True)
-    c.save('alg_accept', 1040, int(end) + 10)
+    c.save('alg_accept', 1090, int(end) + 10)
 
 
 # ------------------------------------------------------------- рисунок 35: выбор объекта
