@@ -47,7 +47,7 @@
 
 23 Restate. Цена продажи квартир в Ростове-на-Дону [Электронный ресурс]. URL: https://rostov-na-donu.restate.ru/graph/ (дата обращения: 24.11.2026).
 
-24 ISO/IEC/IEEE 42010:2011. Systems and software engineering – Architecture description (заменён ISO/IEC/IEEE 42010:2022) [Электронный ресурс]. URL: https://www.iso.org/standard/50508.html (дата обращения: 30.11.2026).
+24 ISO/IEC/IEEE 42010:2011. Systems and software engineering – Architecture description [Электронный ресурс]. URL: https://www.iso.org/standard/50508.html (дата обращения: 30.11.2026).
 
 25 Исходный код и руководство проекта [Электронный ресурс]. URL: https://github.com/ozcnii/nir/tree/main/implementation (дата обращения: 30.11.2026).
 
@@ -105,16 +105,4 @@
 
 52 Windows 11. Характеристики и системные требования [Электронный ресурс]. URL: https://www.microsoft.com/ru-ru/windows/windows-11-specifications (дата обращения: 30.11.2026).
 
-53 Протокол функциональной приёмки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/blob/f2564243eeb55e04113fa39ba95770f7e5248feb/bachelor-thesis/ACCEPTANCE-7.1-RESULTS.md (дата обращения: 24.11.2026).
-
-54 Проверки обновлённого каталога и карточки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/actions/runs/45257724842 (дата обращения: 24.11.2026).
-
-55 CI интегрированной версии 4e65ec1 [Электронный ресурс]. URL: https://github.com/ozcnii/nir/actions/runs/46206332052 (дата обращения: 29.11.2026).
-
-56 Сбор корпуса [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/37 (дата обращения: 24.11.2026).
-
-57 Эталон и разбиение корпуса [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/38 (дата обращения: 24.11.2026).
-
-58 Сравнение методов сопоставления [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/39 (дата обращения: 24.11.2026).
-
-59 Результаты пользовательской проверки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/40 (дата обращения: 29.11.2026).
+53 Материалы тестирования и исследования системы [Электронный ресурс]. URL: https://github.com/ozcnii/nir (дата обращения: 30.11.2026).

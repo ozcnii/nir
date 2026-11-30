@@ -159,7 +159,7 @@ def format_body(d: docx.Document) -> None:
         elif p._p.findall(".//" + qn("w:drawing")):
             set_style(p, "Figure Image")
             p.paragraph_format.keep_with_next = True
-        elif name == "Source Code" or p._p.find(".//" + qn("w:rStyle")) is not None and "Verbatim" in (p._p.find(".//" + qn("w:rStyle")).get(qn("w:val")) or ""):
+        elif name == "Source Code":
             no_indent(p, WD_ALIGN_PARAGRAPH.LEFT)
             p.paragraph_format.line_spacing = 1.0
             for run in p.runs:
