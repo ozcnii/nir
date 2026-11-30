@@ -253,7 +253,7 @@ def build_choose():
     c.label(c.r('d7') + 6, c.y('d7') - 7, 'да'); c.label(Xc + 8, c.b('d7') + 17, 'нет')
     c.line([(XR, c.b('k4')), (XR, c.t('k5'))]); c.label(XR + 8, c.b('k4') + 17, 'да')
     Xk = c.r('k4') + 40
-    c.line([(c.r('k4'), c.y('k4')), (Xk, c.y('k4')), (Xk, c.y('k6') - 40), (XR, c.y('k6') - 40), (XR, c.t('k6'))], True)
+    c.line([(c.r('k4'), c.y('k4')), (Xk, c.y('k4')), (Xk, c.y('k6')), (c.r('k6') - 7, c.y('k6'))], True)
     c.label(c.r('k4') + 4, c.y('k4') - 7, 'нет')
     c.line([(c.l('d8'), c.y('d8')), (130, c.y('d8')), (130, c.t('p4'))], True)
     c.label(c.l('d8') - 32, c.y('d8') - 7, 'нет'); c.label(Xc + 8, c.b('d8') + 17, 'да')
