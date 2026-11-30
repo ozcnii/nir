@@ -3,25 +3,34 @@ from decimal import Decimal
 from django.db import models
 from django.db.models import F, Func, Q
 
+from app.catalog.reference_defaults import SOURCE_LABELS
+
 
 class Source(models.Model):
-    code = models.TextField(primary_key=True)
-    enabled = models.BooleanField()
+    code = models.TextField("код", primary_key=True)
+    enabled = models.BooleanField("включён")
 
     class Meta:
         db_table = "sources"
+        verbose_name = "источник"
+        verbose_name_plural = "источники"
         constraints = [
             models.CheckConstraint(
                 condition=Q(code__regex=r"\S"), name="source_code_present"
             ),
         ]
 
+    def __str__(self) -> str:
+        return SOURCE_LABELS.get(self.code, self.code)
+
 
 class Region(models.Model):
-    name = models.TextField()
+    name = models.TextField("название")
 
     class Meta:
         db_table = "regions"
+        verbose_name = "регион"
+        verbose_name_plural = "регионы"
         constraints = [
             models.UniqueConstraint(fields=["name"], name="region_name_unique"),
             models.CheckConstraint(
@@ -29,18 +38,26 @@ class Region(models.Model):
             ),
         ]
 
+    def __str__(self) -> str:
+        return self.name
+
 
 class PropertyType(models.Model):
-    name = models.TextField()
+    name = models.TextField("название")
 
     class Meta:
         db_table = "property_types"
+        verbose_name = "вид жилья"
+        verbose_name_plural = "виды жилья"
         constraints = [
             models.UniqueConstraint(fields=["name"], name="property_type_name_unique"),
             models.CheckConstraint(
                 condition=Q(name__regex=r"\S"), name="property_type_name_present"
             ),
         ]
+
+    def __str__(self) -> str:
+        return self.name
 
 
 class Property(models.Model):
@@ -65,6 +82,8 @@ class Property(models.Model):
 
     class Meta:
         db_table = "properties"
+        verbose_name = "объект недвижимости"
+        verbose_name_plural = "объекты недвижимости"
         constraints = [
             models.CheckConstraint(
                 condition=Q(latitude__isnull=True, longitude__isnull=True)
@@ -102,6 +121,9 @@ class Property(models.Model):
                 name="property_floor_within_building",
             ),
         ]
+
+    def __str__(self) -> str:
+        return self.address or f"Объект {self.pk}"
 
 
 class DealType(models.TextChoices):

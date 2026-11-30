@@ -1,0 +1,227 @@
+{
+ "out": "/tmp/wf.mdj",
+ "diagrams": [
+  {
+   "name": "umlE9_component",
+   "type": "component",
+   "direction": "TB",
+   "nodesep": 0.45,
+   "ranksep": 0.6,
+   "nodes": [
+    {
+     "id": "search",
+     "kind": "component",
+     "name": "Поиск недвижимости",
+     "stereotype": "form"
+    },
+    {
+     "id": "card",
+     "kind": "component",
+     "name": "Карточка объекта",
+     "stereotype": "form"
+    },
+    {
+     "id": "map",
+     "kind": "component",
+     "name": "Поиск по карте",
+     "stereotype": "form"
+    },
+    {
+     "id": "fav",
+     "kind": "component",
+     "name": "Избранное",
+     "stereotype": "form"
+    },
+    {
+     "id": "cmp",
+     "kind": "component",
+     "name": "Сравнение",
+     "stereotype": "form"
+    },
+    {
+     "id": "market",
+     "kind": "component",
+     "name": "Обзор цен",
+     "stereotype": "form"
+    },
+    {
+     "id": "login",
+     "kind": "component",
+     "name": "Форма авторизации",
+     "stereotype": "form"
+    },
+    {
+     "id": "adm",
+     "kind": "component",
+     "name": "Панель администрирования",
+     "stereotype": "form"
+    },
+    {
+     "id": "src",
+     "kind": "component",
+     "name": "Источники",
+     "stereotype": "form"
+    },
+    {
+     "id": "reg",
+     "kind": "component",
+     "name": "Регионы",
+     "stereotype": "form"
+    },
+    {
+     "id": "pt",
+     "kind": "component",
+     "name": "Виды жилья",
+     "stereotype": "form"
+    },
+    {
+     "id": "collect",
+     "kind": "component",
+     "name": "Подсистема сбора сведений"
+    },
+    {
+     "id": "db",
+     "kind": "component",
+     "name": "БД"
+    }
+   ],
+   "edges": [
+    {
+     "from": "search",
+     "to": "card",
+     "kind": "dep"
+    },
+    {
+     "from": "search",
+     "to": "map",
+     "kind": "dep"
+    },
+    {
+     "from": "search",
+     "to": "fav",
+     "kind": "dep"
+    },
+    {
+     "from": "search",
+     "to": "cmp",
+     "kind": "dep"
+    },
+    {
+     "from": "search",
+     "to": "market",
+     "kind": "dep"
+    },
+    {
+     "from": "map",
+     "to": "card",
+     "kind": "dep"
+    },
+    {
+     "from": "fav",
+     "to": "card",
+     "kind": "dep"
+    },
+    {
+     "from": "cmp",
+     "to": "card",
+     "kind": "dep"
+    },
+    {
+     "from": "market",
+     "to": "search",
+     "kind": "dep"
+    },
+    {
+     "from": "map",
+     "to": "search",
+     "kind": "dep"
+    },
+    {
+     "from": "login",
+     "to": "adm",
+     "kind": "dep"
+    },
+    {
+     "from": "adm",
+     "to": "src",
+     "kind": "dep"
+    },
+    {
+     "from": "adm",
+     "to": "reg",
+     "kind": "dep"
+    },
+    {
+     "from": "adm",
+     "to": "pt",
+     "kind": "dep"
+    },
+    {
+     "from": "search",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "card",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "map",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "fav",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "cmp",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "market",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "login",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "src",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "reg",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "pt",
+     "to": "db",
+     "kind": "dep"
+    },
+    {
+     "from": "collect",
+     "to": "db",
+     "kind": "dep"
+    }
+   ],
+   "chains": [
+    [
+     "market",
+     "login"
+    ],
+    [
+     "card",
+     "adm"
+    ]
+   ]
+  }
+ ]
+}

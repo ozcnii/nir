@@ -1,41 +1,48 @@
 @startuml
-skinparam monochrome true
 skinparam shadowing false
-skinparam backgroundColor white
-skinparam defaultFontName Arial
-skinparam defaultFontSize 17
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 15
 skinparam dpi 300
-skinparam ArrowColor black
-skinparam LineColor black
+skinparam ArrowColor #000000
+skinparam LineColor #000000
+skinparam ArrowFontStyle italic
 skinparam defaultTextAlignment center
-skinparam RoundCorner 0
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam ranksep 22
+skinparam nodesep 8
 hide stereotype
 left to right direction
-skinparam packageStyle rectangle
-actor "Посетитель" as Visitor
-actor "Клиент API" as Api
-actor "Оператор" as Operator
-actor "Администратор" as Admin
-rectangle "Каталог недвижимости" {
-  usecase "Поиск жилья\n(список и карта)" as U1
-  usecase "Просмотр объекта,\nпредложений и истории цен" as U2
-  usecase "Просмотр обзора цен" as U3
-  usecase "Ведение избранного" as U4
-  usecase "Сравнение объектов" as U5
-  usecase "Чтение списка и объекта\nчерез JSON API" as U6
-  usecase "Сбор одной карточки" as U7
-  usecase "Региональный обход" as U8
-  usecase "Настройка источников" as U9
-  usecase "Ведение справочников" as U10
-}
-Visitor -- U1
-Visitor -- U2
-Visitor -- U3
-Visitor -- U4
-Visitor -- U5
-Api -- U6
-Operator -- U7
-Operator -- U8
-Admin -- U9
-Admin -- U10
+actor "Посетитель" as V
+usecase "Поиск жилья" as U1
+usecase "Просмотр объектов\nна карте" as U2
+usecase "Выбор вида\nсделки" as F1
+usecase "Выбор вида\nжилья" as F2
+usecase "Выбор региона" as F3
+usecase "Выбор района\nили метро" as F4
+usecase "Задание цены" as F5
+usecase "Задание площади" as F6
+usecase "Выбор числа\nкомнат" as F7
+usecase "Задание этажа" as F8
+usecase "Сортировка\nвыдачи" as F9
+usecase "Изменение области\nкарты" as M1
+V -- U1
+V -- U2
+U1 <.. F1 : <<extend>>
+U1 <.. F2 : <<extend>>
+U1 <.. F3 : <<extend>>
+U1 <.. F5 : <<extend>>
+U1 <.. F7 : <<extend>>
+U1 <.. F6 : <<extend>>
+U1 <.. F8 : <<extend>>
+U1 <.. F4 : <<extend>>
+U1 <.. F9 : <<extend>>
+U2 <.. M1 : <<extend>>
 @enduml

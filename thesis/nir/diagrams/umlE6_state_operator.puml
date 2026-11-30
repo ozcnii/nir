@@ -1,0 +1,102 @@
+@startuml
+skinparam shadowing true
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Arial"
+skinparam defaultFontSize 11
+skinparam dpi 300
+skinparam ArrowColor #000000
+skinparam ArrowThickness 0.8
+skinparam ArrowFontName "Arial"
+skinparam ArrowFontSize 10
+skinparam ArrowFontStyle plain
+skinparam RoundCorner 8
+skinparam linetype ortho
+skinparam nodesep 30
+skinparam ranksep 40
+<style>
+diamond {
+  BackgroundColor #FFFFFF
+  LineColor #000000
+  LineThickness 0.8
+}
+</style>
+skinparam state {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  BorderThickness 0.8
+  StartColor #000000
+  EndColor #000000
+  FontSize 11
+  AttributeFontSize 11
+}
+
+
+
+[*] --> Params
+
+state "<b>Проверка параметров</b>" as Params {
+  Params : entry/Разобрать параметры команды
+}
+state ВыборВида <<choice>>
+
+state "<b>Проверка источника</b>" as CheckSource {
+  CheckSource : entry/Проверить признак
+  CheckSource : включения источника
+}
+state "<b>Проверка условий обхода</b>" as CheckScope {
+  CheckScope : entry/Проверить регион, вид жилья
+  CheckScope : и признак включения источников
+}
+
+state "<b>Чтение страницы выдачи</b>" as Listing {
+  Listing: Появилась проверка доступа/
+  Listing : Ожидать ответа оператора
+  Listing : или решателя
+}
+state "<b>Чтение и нормализация</b>\n<b>карточки</b>" as Read {
+  Read: Появилась проверка доступа/
+  Read : Ожидать ответа оператора
+  Read : или решателя
+}
+state "<b>Сохранение сведений</b>" as Save {
+  Save : do/Сопоставить объявление с объектом
+  Save : do/Записать объект, объявление и цену
+}
+state "<b>Перепроверка известных</b>\n<b>объявлений</b>" as Recheck {
+  Recheck : do/Повторно прочитать ранее
+  Recheck : сохранённые объявления
+}
+state "<b>Остановка сбора</b>" as Stop {
+  Stop : entry/Вывести сообщение
+  Stop : об остановке
+}
+state "<b>Вывод результата</b>" as Result {
+  Result : entry/Вывести итог сбора
+}
+state "<b>Вывод ошибки</b>" as Error {
+  Error : entry/Вывести причину ошибки
+}
+
+Params --> ВыборВида
+ВыборВида --> CheckSource : [Указан адрес публикации]
+ВыборВида --> CheckScope : [Указаны источники, регион,\nвид жилья и вид сделки]
+ВыборВида --> Error : [Параметры заданы неверно]
+CheckSource --> Read : [Источник включён]
+CheckSource --> Error : [Источник отключён или сбор\nуже выполняется]
+CheckScope --> Listing : [Условия существуют и\nисточники включены]
+CheckScope --> Error : [Условия не найдены, источник\nотключён или сбор уже\nвыполняется]
+Listing --> Read : [На странице есть\nнепросмотренная карточка]
+Listing --> Recheck : [Выдача исчерпана, ограничение\nне задано]
+Listing --> Result : [Достигнуто ограничение]
+Recheck --> Result
+Read --> Save : [Карточка прочитана]
+Read --> Listing : [Карточка отклонена, идёт\nобход]
+Read --> Error : [Карточка отклонена или\nпроверка не пройдена, сбор\nодной карточки]
+Save --> Listing : [Идёт обход]
+Save --> Result : [Сбор одной карточки]
+Read --> Stop : [Получен сигнал остановки]
+Listing --> Stop : [Получен сигнал остановки]
+Stop --> [*]
+Result --> [*]
+Error --> [*]
+@enduml

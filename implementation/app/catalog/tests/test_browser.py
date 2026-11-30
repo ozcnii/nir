@@ -47,7 +47,7 @@ class AdminBrowserTests(StaticLiveServerTestCase):
             page.goto(f"{self.live_server_url}{source}")
 
             # Assert
-            expect(page.get_by_text("Циан", exact=True)).to_be_visible()
+            expect(page.locator(".field-source_label .readonly")).to_have_text("Циан")
             expect(page.locator('input[name="enabled"]')).to_be_checked()
             expect(page.locator('input[name="code"]')).to_have_count(0)
 

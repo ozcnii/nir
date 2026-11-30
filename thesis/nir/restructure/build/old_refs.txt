@@ -1,0 +1,40 @@
+1 Mitchell, R. Web Scraping with Python [Текст] / R. Mitchell. – 2nd ed. – Sebastopol : O’Reilly Media, 2018. – 308 p.
+2 Трофимов, В. В. Информационные системы и технологии в экономике и управлении : учебник. – 4-е изд. – Москва : Юрайт, 2018. – 542 с. [Электронный ресурс]. URL: https://urait.ru/bcode/412460 (дата обращения: 24.11.2026).
+3 Гражданский кодекс РФ. Часть первая. Ст. 130 [Электронный ресурс]. URL: https://www.consultant.ru/document/cons_doc_LAW_5142/ (дата обращения: 18.04.2026).
+4 Дейт, К. Введение в системы баз данных [Текст] / К. Дейт. – 8-е изд. – Москва : Вильямс, 2005. – 1328 с.
+5 Masse, M. REST API Design Rulebook [Электронный ресурс]. – O’Reilly Media, 2011. – 112 p. URL: https://www.oreilly.com/library/view/rest-api-design/9781449317904/cover.html (дата обращения: 24.11.2026).
+6 Christen, P. Data Matching: Concepts and Techniques for Record Linkage, Entity Resolution, and Duplicate Detection [Текст]. – Berlin, Heidelberg : Springer, 2012. – XX, 272 p. DOI 10.1007/978-3-642-31164-2.
+7 Zauner, C. Implementation and Benchmarking of Perceptual Image Hash Functions [Текст] : master thesis / C. Zauner. – Hagenberg, 2010. – 107 p.
+8 Авито Недвижимость [Электронный ресурс]. URL: https://www.avito.ru/rossiya/nedvizhimost (дата обращения: 18.04.2026).
+9 Циан [Электронный ресурс]. URL: https://www.cian.ru/ (дата обращения: 18.04.2026).
+10 Циан. Склейка объявлений [Электронный ресурс]. URL: https://promo.cian.site/ads (дата обращения: 24.11.2026).
+11 Циан. Технологии и сервисы для собственников и профессионалов рынка [Электронный ресурс]. URL: https://www.cian.ru/ir-edu/key_technologies (дата обращения: 24.11.2026).
+12 Циан. Условия использования сервиса API [Электронный ресурс]. URL: https://www.cian.ru/legal-documents/usloviya_ispolzovaniya_servisa_api_855 (дата обращения: 24.11.2026).
+13 Домклик [Электронный ресурс]. URL: https://domclick.ru/ (дата обращения: 18.04.2026).
+14 Домклик. Размещение объявления о продаже недвижимости [Электронный ресурс]. URL: https://promo.domclick.ru/razmestit-obyavlenie-o-prodazhe-nedvijimosty (дата обращения: 24.11.2026).
+15 Домклик. Юридическая проверка недвижимости [Электронный ресурс]. URL: https://pravo.domclick.ru/ (дата обращения: 24.11.2026).
+16 Яндекс Недвижимость [Электронный ресурс]. URL: https://realty.yandex.ru/ (дата обращения: 18.04.2026).
+17 Яндекс Недвижимость. Копии [Электронный ресурс]. URL: https://yandex.ru/support/realty/ru/search/copies (дата обращения: 24.11.2026).
+18 Яндекс Недвижимость. Как разместить объявления через XML-фид [Электронный ресурс]. URL: https://yandex.ru/support/realty/ru/feed/account-xml-partners-housing (дата обращения: 24.11.2026).
+19 Яндекс Недвижимость. Тепловые карты [Электронный ресурс]. URL: https://yandex.ru/support/realty-partner/ru/indicators (дата обращения: 24.11.2026).
+20 Яндекс Аренда. Подготовка и подписание договора найма [Электронный ресурс]. URL: https://arenda.yandex.ru/ (дата обращения: 24.11.2026).
+21 Restate [Электронный ресурс]. URL: https://www.restate.ru/ (дата обращения: 18.04.2026).
+22 Restate. Форма добавления объявления [Электронный ресурс]. URL: https://tolyatti.restate.ru/add.html (дата обращения: 24.11.2026).
+23 Restate. Цена продажи квартир в Ростове-на-Дону [Электронный ресурс]. URL: https://rostov-na-donu.restate.ru/graph/ (дата обращения: 24.11.2026).
+24 Docker. Документация Docker Compose [Электронный ресурс]. URL: https://docs.docker.com/compose/ (дата обращения: 24.11.2026).
+25 Исходный код и руководство проекта. Версия f256424 [Электронный ресурс]. URL: https://github.com/ozcnii/nir/tree/f2564243eeb55e04113fa39ba95770f7e5248feb/implementation (дата обращения: 24.11.2026).
+26 Django. Руководство версии 5.2 [Электронный ресурс]. URL: https://docs.djangoproject.com/en/5.2/topics/ (дата обращения: 24.11.2026).
+27 FastAPI. Документация по работе с SQL [Электронный ресурс]. URL: https://fastapi.tiangolo.com/tutorial/sql-databases/ (дата обращения: 24.11.2026).
+28 SQLite. Область применения [Электронный ресурс]. URL: https://www.sqlite.org/whentouse.html (дата обращения: 24.11.2026).
+29 PostgreSQL 17. Транзакции [Электронный ресурс]. URL: https://www.postgresql.org/docs/17/tutorial-transactions.html (дата обращения: 24.11.2026).
+30 Playwright для Python. Сетевые запросы [Электронный ресурс]. URL: https://playwright.dev/python/docs/network (дата обращения: 24.11.2026).
+31 Протокол функциональной приёмки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/blob/f2564243eeb55e04113fa39ba95770f7e5248feb/bachelor-thesis/ACCEPTANCE-7.1-RESULTS.md (дата обращения: 24.11.2026).
+32 Проверки обновлённого каталога и карточки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/actions/runs/45257724842 (дата обращения: 24.11.2026).
+33 CI интегрированной версии 4e65ec1 [Электронный ресурс]. URL: https://github.com/ozcnii/nir/actions/runs/46206332052 (дата обращения: 29.11.2026).
+34 Сбор корпуса [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/37 (дата обращения: 24.11.2026).
+35 Эталон и разбиение корпуса [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/38 (дата обращения: 24.11.2026).
+36 Сравнение методов сопоставления [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/39 (дата обращения: 24.11.2026).
+37 Результаты пользовательской проверки [Электронный ресурс]. URL: https://github.com/ozcnii/nir/issues/40 (дата обращения: 29.11.2026).
+38 PostgreSQL 17. Уникальные индексы [Электронный ресурс]. URL: https://www.postgresql.org/docs/17/indexes-unique.html (дата обращения: 24.11.2026).
+39 Самарский университет. Рабочая программа НИР, план 020302-2023-О-ПП-4г00м-02, п. 4.2 [Электронный ресурс]. URL: https://ssau.ru/docs/sveden/education/Inform_OOP_020302-2023-O-PP-4y00m-02.pdf (дата обращения: 24.11.2026).
+40 Самарский университет. ФОС практики НИР, план 020302-2023-О-ПП-4г00м-02, разд. 1, 2 [Электронный ресурс]. URL: https://ssau.ru/docs/sveden/education/fosp_020302-2023-O-PP-4y00m-02.pdf (дата обращения: 24.11.2026).

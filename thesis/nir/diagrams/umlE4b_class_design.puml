@@ -1,0 +1,144 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 15
+skinparam dpi 300
+skinparam ArrowColor #000000
+skinparam LineColor #000000
+skinparam ArrowFontStyle italic
+skinparam classAttributeIconSize 0
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+  HeaderBackgroundColor #FFFFFF
+}
+skinparam nodesep 25
+skinparam ranksep 60
+hide circle
+hide empty members
+
+class "Регион" as Region {
+  +название: строка
+  --
+  +Добавить регион()
+  +Изменить регион()
+  +Удалить регион()
+}
+
+class "Вид жилья" as PType {
+  +название: строка
+  --
+  +Добавить вид жилья()
+  +Изменить вид жилья()
+  +Удалить вид жилья()
+}
+
+class "Источник" as Source {
+  +код: строка
+  +включён: логическое
+  --
+  +Включить источник()
+  +Отключить источник()
+}
+
+class "Объект недвижимости" as Property {
+  +регион: Регион
+  +вид жилья: Вид жилья
+  +адрес: строка
+  +широта: дробное
+  +долгота: дробное
+  +площадь: дробное
+  +число комнат: целое
+  +этаж: целое
+  +этажность: целое
+  +площадь участка: дробное
+}
+
+class "Объявление" as Ad {
+  +объект: Объект недвижимости
+  +источник: Источник
+  +идентификатор на площадке: строка
+  +адрес публикации: строка
+  +вид сделки: строка
+  +сегмент рынка: строка
+  +описание: строка
+  +активно: логическое
+  +время наблюдения: дата и время
+  +фотографии: список
+}
+
+class "Наблюдение цены" as Price {
+  +объявление: Объявление
+  +время наблюдения: дата и время
+  +цена: дробное
+  +вид цены: строка
+}
+
+class "Сборщик" as Collector {
+  +Собрать карточку(адрес публикации)
+  +Выполнить региональный обход(источники,
+   регион, вид жилья, вид сделки, сегмент)
+  +Нормализовать сведения(карточка)
+}
+
+class "Сопоставление объявлений" as Matching {
+  +Принять сведения объявления(сведения)
+  +Выбрать объект для объявления(сведения)
+}
+
+class "Каталог" as Catalog {
+  +Отобрать объявления(условия)
+  +Отсортировать объекты(порядок)
+  +Сформировать страницу выдачи(номер)
+}
+
+class "Избранное" as Favorites {
+  +объекты: список
+  --
+  +Добавить объект(вид сделки, объект)
+  +Удалить объект(вид сделки, объект)
+}
+
+class "Сравнение" as Comparison {
+  +объекты: список
+  --
+  +Добавить объект(вид сделки, объект)
+  +Удалить объект(вид сделки, объект)
+  +Выбрать пару(объект, объект)
+  +Выбрать рекомендуемый вариант(бюджет,
+   критерий)
+}
+
+class "Обзор цен" as Market {
+  +Рассчитать медианную цену(условия)
+  +Рассчитать интервал средних 50 % цен(условия)
+  +Распределить объявления по площадкам(условия)
+}
+
+Collector -right.> Matching
+Collector -down.> Source
+Matching -down.> Ad
+Matching .> Property
+Matching .> Price
+Catalog -down.> Property
+Catalog .> Ad
+Catalog .[norank].> Price
+Matching -[hidden]right- Catalog
+
+Source "1" -right- "0..*" Ad
+Ad "1..*" -right- "1" Property : <U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0><U+00A0>
+Ad "1" -down- "0..*" Price
+Property "0..*" -down- "1" Region
+Property "0..*" -down- "1" PType
+Price -[hidden]right- Region
+Region -[hidden]right- PType
+
+Market -up.> Ad
+Market -up.> Price
+Favorites -up.> Property
+Comparison -up.> Property
+Price -[hidden]down- Market
+Region -[hidden]down- Favorites
+PType -[hidden]down- Comparison
+@enduml

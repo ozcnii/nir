@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect x="0" y="0" width="800" height="800" fill="#fff"/>
+  <g font-family="Times New Roman" fill="#000" stroke="none">
+    <g font-size="24">
+      <text x="400" y="42" text-anchor="middle">Клиентская часть</text>
+      <text x="428" y="212">HTTP</text>
+      <text x="400" y="286" text-anchor="middle">Серверная часть</text>
+      <text x="575" y="758" text-anchor="middle">База данных</text>
+    </g>
+    <g font-size="20">
+      <text x="205" y="110" text-anchor="middle">Подсистема визуализации</text>
+      <text x="575" y="96" text-anchor="middle">Подсистема взаимодействия</text>
+      <text x="575" y="122" text-anchor="middle">с серверной частью</text>
+
+      <text x="205" y="342" text-anchor="middle">Подсистема формирования страниц</text>
+      <text x="205" y="412" text-anchor="middle">Подсистема обработки объявлений</text>
+      <text x="205" y="447" text-anchor="middle">Подсистема сбора</text>
+      <text x="205" y="471" text-anchor="middle">сведений</text>
+      <text x="205" y="511" text-anchor="middle">Подсистема нормализации</text>
+      <text x="205" y="535" text-anchor="middle">сведений</text>
+      <text x="205" y="614" text-anchor="middle">Подсистема сопоставления</text>
+      <text x="205" y="640" text-anchor="middle">объявлений</text>
+
+      <text x="575" y="324" text-anchor="middle">Подсистема администрирования</text>
+      <text x="577" y="363" text-anchor="middle">Подсистема управления</text>
+      <text x="577" y="387" text-anchor="middle">источниками</text>
+      <text x="577" y="427" text-anchor="middle">Подсистема ведения</text>
+      <text x="577" y="451" text-anchor="middle">справочников</text>
+      <text x="575" y="520" text-anchor="middle">Подсистема взаимодействия</text>
+      <text x="575" y="546" text-anchor="middle">с базой данных</text>
+    </g>
+  </g>
+  <g fill="none" stroke="#000" stroke-width="1.6">
+    <rect x="20" y="16" width="760" height="134"/>
+    <rect x="40" y="64" width="330" height="74"/>
+    <rect x="410" y="64" width="330" height="74"/>
+
+    <rect x="20" y="258" width="760" height="422"/>
+
+    <rect x="40" y="300" width="330" height="70"/>
+    <rect x="40" y="388" width="330" height="168"/>
+    <rect x="55" y="424" width="300" height="56"/>
+    <rect x="55" y="488" width="300" height="56"/>
+    <rect x="40" y="576" width="330" height="86"/>
+
+    <rect x="410" y="300" width="330" height="172"/>
+    <rect x="435" y="340" width="285" height="56"/>
+    <rect x="435" y="404" width="285" height="56"/>
+    <rect x="410" y="490" width="330" height="70"/>
+
+    <polygon points="400,158 422,184 408,184 408,222 422,222 400,248 378,222 392,222 392,184 378,184"/>
+
+    <path d="M 575 560 L 575 702"/>
+    <path d="M 497 720 L 497 775"/>
+    <path d="M 653 720 L 653 775"/>
+    <ellipse cx="575" cy="720" rx="78" ry="17"/>
+    <path d="M 497 775 A 78 17 0 0 0 653 775"/>
+
+    <path d="M 205 556 L 205 566"/>
+    <path d="M 570 472 L 570 482"/>
+    <path d="M 370 335 L 390 335"/>
+    <path d="M 390 335 L 390 619"/>
+    <path d="M 370 619 L 390 619"/>
+    <path d="M 390 525 L 402 525"/>
+  </g>
+  <g fill="#000" stroke="none">
+    <polygon points="575,562 569,572 581,572"/>
+    <polygon points="575,701 569,691 581,691"/>
+    <polygon points="205,575 199,565 211,565"/>
+    <polygon points="570,489 564,479 576,479"/>
+    <polygon points="409,525 399,519 399,531"/>
+  </g>
+</svg>

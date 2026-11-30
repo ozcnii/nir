@@ -1,0 +1,45 @@
+@startuml
+skinparam shadowing false
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Times New Roman"
+skinparam defaultFontSize 15
+skinparam dpi 300
+skinparam ArrowColor #000000
+skinparam LineColor #000000
+skinparam ArrowFontStyle italic
+skinparam defaultTextAlignment center
+skinparam usecase {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #000000
+}
+skinparam ranksep 22
+skinparam nodesep 8
+hide stereotype
+left to right direction
+actor "Оператор" as O
+usecase "Сбор карточки\nобъекта" as C1
+usecase "Региональный обход" as C2
+usecase "Указание адреса\nпубликации" as S1
+usecase "Выбор источника" as S2
+usecase "Выбор региона" as S3
+usecase "Выбор вида жилья" as S4
+usecase "Выбор вида сделки" as S5
+usecase "Ограничение числа\nкарточек" as S6
+usecase "Выбор сегмента\nрынка" as S7
+usecase "Прохождение проверки\nна робота" as P1
+O -- C1
+O -- C2
+C1 ..> S1 : <<include>>
+C2 ..> S2 : <<include>>
+C2 ..> S3 : <<include>>
+C2 ..> S4 : <<include>>
+C2 ..> S5 : <<include>>
+C2 <.. S6 : <<extend>>
+C2 <.. S7 : <<extend>>
+C1 <.. P1 : <<extend>>
+C2 <.. P1 : <<extend>>
+@enduml
