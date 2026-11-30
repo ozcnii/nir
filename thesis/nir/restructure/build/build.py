@@ -9,6 +9,7 @@ from pathlib import Path
 
 import docx
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.shared import Pt
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docxcompose.composer import Composer
@@ -145,8 +146,6 @@ def format_body(d: docx.Document) -> None:
                         r._r.getparent().remove(r._r)
                     p.runs[0].text = upper
                 set_style(p, "Structural")
-            elif in_appendix:
-                outline_body_text(p)
             continue
         if name in ("Body Text", "First Paragraph", "Compact"):
             set_style(p, "Normal")
@@ -158,9 +157,30 @@ def format_body(d: docx.Document) -> None:
         elif p._p.findall(".//" + qn("w:drawing")):
             set_style(p, "Figure Image")
             p.paragraph_format.keep_with_next = True
-        elif name == "Source Code" and "Source Code" in styles:
+        elif name == "Source Code" or p._p.find(".//" + qn("w:rStyle")) is not None and "Verbatim" in (p._p.find(".//" + qn("w:rStyle")).get(qn("w:val")) or ""):
             no_indent(p, WD_ALIGN_PARAGRAPH.LEFT)
+            p.paragraph_format.line_spacing = 1.0
+            for run in p.runs:
+                run.font.name = "Courier New"
+                run.font.size = Pt(10)
+                rpr = run._r.get_or_add_rPr()
+                fonts = rpr.find(qn("w:rFonts"))
+                for attr in ("w:ascii", "w:hAnsi", "w:cs", "w:eastAsia"):
+                    fonts.set(qn(attr), "Courier New")
+    refs = False
+    for p in d.paragraphs:
+        text = p.text.strip()
+        if p.style.name == "Structural":
+            refs = text.startswith("СПИСОК")
+        elif refs and re.match(r"\d+ ", text):
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     for t in d.tables:
+        if len(t.columns) >= 6:
+            for row in t.rows:
+                for cell in row.cells:
+                    for cp in cell.paragraphs:
+                        for run in cp.runs:
+                            run.font.size = Pt(10)
         t.style = d.styles["Table Grid"]
         table_borders(t)
         for row in t.rows:
@@ -220,7 +240,7 @@ def main() -> None:
     template_heading_ids(body)
     body.save(str(OUT / "body.docx"))
     pages = json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else {}
-    entries = [(1, "ЗАДАНИЕ ПО ПРАКТИКЕ", 2)] + [(lvl, t, pages.get(t, 0)) for lvl, t in toc_headings(body)]
+    entries = [(lvl, t, pages.get(t, 0)) for lvl, t in toc_headings(body)]
     (OUT / "headings.json").write_text(json.dumps(toc_headings(body), ensure_ascii=False, indent=1))
     front = front_document(entries)
     composer = Composer(front)
