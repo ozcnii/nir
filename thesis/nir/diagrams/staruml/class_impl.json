@@ -1,0 +1,589 @@
+{
+ "out": "/tmp/wf.mdj",
+ "diagrams": [
+  {
+   "name": "umlE11_class_impl",
+   "type": "class",
+   "direction": "TB",
+   "nodesep": 0.3,
+   "ranksep": 0.75,
+   "nodes": [
+    {
+     "id": "Source",
+     "kind": "class",
+     "name": "Source",
+     "attrs": [
+      [
+       "code",
+       "str"
+      ],
+      [
+       "enabled",
+       "bool"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "Region",
+     "kind": "class",
+     "name": "Region",
+     "attrs": [
+      [
+       "name",
+       "str"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "PropertyType",
+     "kind": "class",
+     "name": "PropertyType",
+     "attrs": [
+      [
+       "name",
+       "str"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "Property",
+     "kind": "class",
+     "name": "Property",
+     "attrs": [
+      [
+       "region",
+       "Region"
+      ],
+      [
+       "property_type",
+       "PropertyType"
+      ],
+      [
+       "address",
+       "str"
+      ],
+      [
+       "latitude",
+       "Decimal"
+      ],
+      [
+       "longitude",
+       "Decimal"
+      ],
+      [
+       "area_m2",
+       "Decimal"
+      ],
+      [
+       "rooms",
+       "int"
+      ],
+      [
+       "floor",
+       "int"
+      ],
+      [
+       "floors_total",
+       "int"
+      ],
+      [
+       "land_area_m2",
+       "Decimal"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "Ad",
+     "kind": "class",
+     "name": "Ad",
+     "attrs": [
+      [
+       "property",
+       "Property"
+      ],
+      [
+       "source",
+       "Source"
+      ],
+      [
+       "external_id",
+       "str"
+      ],
+      [
+       "url",
+       "str"
+      ],
+      [
+       "deal_type",
+       "str"
+      ],
+      [
+       "market_segment",
+       "str"
+      ],
+      [
+       "description",
+       "str"
+      ],
+      [
+       "is_active",
+       "bool"
+      ],
+      [
+       "observed_at",
+       "datetime"
+      ],
+      [
+       "photos",
+       "list"
+      ],
+      [
+       "photos_observed_at",
+       "datetime"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "PriceHistory",
+     "kind": "class",
+     "name": "PriceHistory",
+     "attrs": [
+      [
+       "ad",
+       "Ad"
+      ],
+      [
+       "observed_at",
+       "datetime"
+      ],
+      [
+       "price_rub",
+       "Decimal"
+      ],
+      [
+       "price_kind",
+       "str"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "CatalogFilters",
+     "kind": "class",
+     "name": "CatalogFilters",
+     "attrs": [
+      [
+       "deal_type",
+       "str"
+      ],
+      [
+       "category",
+       "str"
+      ],
+      [
+       "region_id",
+       "int"
+      ],
+      [
+       "district",
+       "str"
+      ],
+      [
+       "metro",
+       "str"
+      ],
+      [
+       "price_min",
+       "Decimal"
+      ],
+      [
+       "price_max",
+       "Decimal"
+      ],
+      [
+       "area_min",
+       "Decimal"
+      ],
+      [
+       "area_max",
+       "Decimal"
+      ],
+      [
+       "rooms_min",
+       "int"
+      ],
+      [
+       "rooms_max",
+       "int"
+      ],
+      [
+       "floor_min",
+       "int"
+      ],
+      [
+       "floor_max",
+       "int"
+      ],
+      [
+       "sort",
+       "str"
+      ],
+      [
+       "page",
+       "str"
+      ]
+     ],
+     "ops": [
+      "set_region_choices()",
+      "set_location_choices()",
+      "clean()",
+      "field_errors()",
+      "canonical_query()"
+     ]
+    },
+    {
+     "id": "CatalogResult",
+     "kind": "class",
+     "name": "CatalogResult",
+     "attrs": [
+      [
+       "property",
+       "Property"
+      ],
+      [
+       "offers",
+       "list"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "catalog_queries",
+     "kind": "class",
+     "name": "catalog_queries",
+     "attrs": [],
+     "ops": [
+      "matching_offers()",
+      "sort_properties()",
+      "read_catalog()",
+      "read_selected()"
+     ],
+     "stereotype": "module"
+    },
+    {
+     "id": "shortlist",
+     "kind": "class",
+     "name": "shortlist",
+     "attrs": [],
+     "ops": [
+      "favorites()",
+      "saved_properties()"
+     ],
+     "stereotype": "module"
+    },
+    {
+     "id": "comparison",
+     "kind": "class",
+     "name": "comparison",
+     "attrs": [],
+     "ops": [
+      "selected_property()",
+      "recommendation()"
+     ],
+     "stereotype": "module"
+    },
+    {
+     "id": "market",
+     "kind": "class",
+     "name": "market",
+     "attrs": [],
+     "ops": [
+      "market()"
+     ],
+     "stereotype": "module"
+    },
+    {
+     "id": "Command",
+     "kind": "class",
+     "name": "Command",
+     "attrs": [],
+     "ops": [
+      "add_arguments()",
+      "handle()"
+     ]
+    },
+    {
+     "id": "search",
+     "kind": "class",
+     "name": "search",
+     "attrs": [],
+     "ops": [
+      "collect_search()"
+     ],
+     "stereotype": "module"
+    },
+    {
+     "id": "one_card",
+     "kind": "class",
+     "name": "one_card",
+     "attrs": [],
+     "ops": [
+      "collect_card()"
+     ],
+     "stereotype": "module"
+    },
+    {
+     "id": "ActiveSnapshot",
+     "kind": "class",
+     "name": "ActiveSnapshot",
+     "attrs": [
+      [
+       "source_code",
+       "str"
+      ],
+      [
+       "external_id",
+       "str"
+      ],
+      [
+       "observed_at",
+       "datetime"
+      ],
+      [
+       "url",
+       "str"
+      ],
+      [
+       "region_id",
+       "int"
+      ],
+      [
+       "property_type_id",
+       "int"
+      ],
+      [
+       "deal_type",
+       "str"
+      ],
+      [
+       "market_segment",
+       "str"
+      ],
+      [
+       "description",
+       "str"
+      ],
+      [
+       "price",
+       "KnownPrice"
+      ],
+      [
+       "photos",
+       "KnownPhotos"
+      ]
+     ],
+     "ops": []
+    },
+    {
+     "id": "publications",
+     "kind": "class",
+     "name": "publications",
+     "attrs": [],
+     "ops": [
+      "accept_snapshot()"
+     ],
+     "stereotype": "module"
+    },
+    {
+     "id": "matching",
+     "kind": "class",
+     "name": "matching",
+     "attrs": [],
+     "ops": [
+      "choose_flat()",
+      "property_patch()"
+     ],
+     "stereotype": "module"
+    },
+    {
+     "id": "SourceAdmin",
+     "kind": "class",
+     "name": "SourceAdmin",
+     "attrs": [],
+     "ops": [
+      "has_add_permission()",
+      "has_delete_permission()",
+      "save_model()"
+     ]
+    },
+    {
+     "id": "ReferenceAdmin",
+     "kind": "class",
+     "name": "ReferenceAdmin",
+     "attrs": [],
+     "ops": [
+      "delete_model()",
+      "delete_view()"
+     ]
+    }
+   ],
+   "edges": [
+    {
+     "from": "Source",
+     "to": "Ad",
+     "kind": "assoc",
+     "m1": "1",
+     "m2": "0..*"
+    },
+    {
+     "from": "Ad",
+     "to": "Property",
+     "kind": "assoc",
+     "m1": "1..*",
+     "m2": "1"
+    },
+    {
+     "from": "Ad",
+     "to": "PriceHistory",
+     "kind": "assoc",
+     "m1": "1",
+     "m2": "0..*"
+    },
+    {
+     "from": "Region",
+     "to": "Property",
+     "kind": "assoc",
+     "m1": "1",
+     "m2": "0..*"
+    },
+    {
+     "from": "PropertyType",
+     "to": "Property",
+     "kind": "assoc",
+     "m1": "1",
+     "m2": "0..*"
+    },
+    {
+     "from": "catalog_queries",
+     "to": "CatalogFilters",
+     "kind": "dep"
+    },
+    {
+     "from": "catalog_queries",
+     "to": "CatalogResult",
+     "kind": "dep"
+    },
+    {
+     "from": "catalog_queries",
+     "to": "Ad",
+     "kind": "dep"
+    },
+    {
+     "from": "CatalogResult",
+     "to": "Property",
+     "kind": "dep"
+    },
+    {
+     "from": "shortlist",
+     "to": "catalog_queries",
+     "kind": "dep"
+    },
+    {
+     "from": "comparison",
+     "to": "CatalogResult",
+     "kind": "dep"
+    },
+    {
+     "from": "market",
+     "to": "catalog_queries",
+     "kind": "dep"
+    },
+    {
+     "from": "market",
+     "to": "PriceHistory",
+     "kind": "dep"
+    },
+    {
+     "from": "market",
+     "to": "CatalogFilters",
+     "kind": "dep"
+    },
+    {
+     "from": "catalog_queries",
+     "to": "PriceHistory",
+     "kind": "dep"
+    },
+    {
+     "from": "shortlist",
+     "to": "comparison",
+     "kind": "dep"
+    },
+    {
+     "from": "Command",
+     "to": "search",
+     "kind": "dep"
+    },
+    {
+     "from": "Command",
+     "to": "one_card",
+     "kind": "dep"
+    },
+    {
+     "from": "search",
+     "to": "publications",
+     "kind": "dep"
+    },
+    {
+     "from": "one_card",
+     "to": "publications",
+     "kind": "dep"
+    },
+    {
+     "from": "search",
+     "to": "Source",
+     "kind": "dep"
+    },
+    {
+     "from": "one_card",
+     "to": "Source",
+     "kind": "dep"
+    },
+    {
+     "from": "publications",
+     "to": "ActiveSnapshot",
+     "kind": "dep"
+    },
+    {
+     "from": "publications",
+     "to": "matching",
+     "kind": "dep"
+    },
+    {
+     "from": "publications",
+     "to": "Ad",
+     "kind": "dep"
+    },
+    {
+     "from": "SourceAdmin",
+     "to": "Source",
+     "kind": "dep"
+    },
+    {
+     "from": "ReferenceAdmin",
+     "to": "Region",
+     "kind": "dep"
+    },
+    {
+     "from": "ReferenceAdmin",
+     "to": "PropertyType",
+     "kind": "dep"
+    }
+   ]
+  }
+ ]
+}
