@@ -1,6 +1,20 @@
 # Private advisor recordings/transcripts and raw browser/agent diagnostics stay local.
-/audio/
-/transcripts/
+# Owner explicitly authorized publishing the 2026-12-07 meeting audio/transcript.
+/audio/*
+!/audio/2026-12-07/
+/audio/2026-12-07/*
+!/audio/2026-12-07/consultation.m4a
+/transcripts/*
+!/transcripts/2026-12-07/
+/transcripts/2026-12-07/*
+!/transcripts/2026-12-07/TRANSCRIPT.md
+!/transcripts/2026-12-07/SOURCE.json
+!/transcripts/2026-12-07/whisper-raw.json
+!/transcripts/2026-12-07/whisper-raw.srt
+!/transcripts/2026-12-07/check-forecast.txt
+!/transcripts/2026-12-07/check-forecast.srt
+!/transcripts/2026-12-07/check-study.txt
+!/transcripts/2026-12-07/reviewed-diagram.jpg
 **/.pi/
 **/browser-output/
 **/routes64-browser-output/

@@ -1,0 +1,60 @@
+{
+  "status": "summary_approved_by_owner_2026-12-07",
+  "meeting_date_from_filename": "2026-12-07",
+  "source": {
+    "path": "/Users/qq/Movies/BetterCapture/BetterCapture_2026-12-07-12.22.19.mov",
+    "bytes": 600481540,
+    "duration_seconds": 716.883333,
+    "sha256": "94c09ee9455737102f02bbf098bc4e5319a0b9d34e5fc2be05af6b6aa8a41161"
+  },
+  "audio": {
+    "path": "../../audio/2026-12-07/consultation.m4a",
+    "bytes": 5955841,
+    "sha256": "f41f18e517a1980d86b13759069996e897104011bd9e7a32183ccb90af6e902f",
+    "source_stream": "0:a:1",
+    "note": "0:a:0 is silent; 0:a:1 contains the conversation. No trimming; timestamps refer to source video."
+  },
+  "recognition": {
+    "engine": "whisper.cpp 1.9.6",
+    "model": "ggerganov/whisper.cpp/ggml-large-v3-turbo-q5_0.bin",
+    "language": "ru",
+    "local_processing": true,
+    "translation": false,
+    "diarization": false,
+    "input": "16 kHz mono PCM WAV extracted from source stream 0:a:1",
+    "raw_json": "whisper-raw.json",
+    "raw_srt": "whisper-raw.srt",
+    "human_audio_verification": "not performed",
+    "targeted_second_pass": [
+      {
+        "source_range": "07:08–07:59",
+        "processing": "highpass=90 Hz, lowpass=7600 Hz, loudnorm; beam size 8",
+        "result": "check-forecast.txt",
+        "note": "Same model with altered audio/context, not independent human verification."
+      },
+      {
+        "source_range": "05:20–06:19",
+        "processing": "highpass=90 Hz, lowpass=7600 Hz, loudnorm; beam size 8",
+        "result": "check-study.txt",
+        "note": "The malformed phrase at about 05:44 remained unclear; it was not used as a direct quote in the summary."
+      }
+    ]
+  },
+  "visual_check": {
+    "source_timestamp": "08:56",
+    "frame": "reviewed-diagram.jpg",
+    "finding": "Figure 31, logical database model, in the reworked NIR report."
+  },
+  "repository_inspected": {
+    "path": "/Users/qq/Documents/ssau/nir",
+    "branch": "main",
+    "head": "09f012815718ed91d409dee385c55a9a9534b54d",
+    "report_handoff": "thesis/nir/restructure/HANDOFF.md",
+    "user_study_source": "thesis/nir/restructure/ch03-implementation.md section 3.5.3"
+  },
+  "publication": "Owner explicitly authorized publishing the complete 2026-12-07 meeting audio and transcript in Git on 2026-12-07. The original MOV remains local; previous recordings remain excluded.",
+  "documents": [
+    "../../meetings/2026-12-07.md",
+    "TRANSCRIPT.md"
+  ]
+}
