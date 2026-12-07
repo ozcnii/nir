@@ -772,6 +772,42 @@
     {
       "path": "transcripts/3.txt",
       "sha256": "b32d6c0146f1fb78cadccd682d26eccee414462fb7b2f4a524d9dd9d05585fe2"
+    },
+    {
+      "path": "audio/2026-12-07/consultation.m4a",
+      "sha256": "f41f18e517a1980d86b13759069996e897104011bd9e7a32183ccb90af6e902f"
+    },
+    {
+      "path": "transcripts/2026-12-07/SOURCE.json",
+      "sha256": "5bb6dd40a9ff60af7091f43cc151e945f6326f82b515bbdab0b1c53045944043"
+    },
+    {
+      "path": "transcripts/2026-12-07/TRANSCRIPT.md",
+      "sha256": "92737f94c6b77229df6f8ae401df02ba5a7729e6d1aca7f6f48f3e5145e1b849"
+    },
+    {
+      "path": "transcripts/2026-12-07/check-forecast.srt",
+      "sha256": "c840c66d36ffb327d33f27ac706db8e026ec3fa65588f4a75d038d2bdce4579d"
+    },
+    {
+      "path": "transcripts/2026-12-07/check-forecast.txt",
+      "sha256": "dc8a1e43d7d4f370180c3cec6f60cf0f5fce1c4dbf059e7052b3d2ccf4e8ea0b"
+    },
+    {
+      "path": "transcripts/2026-12-07/check-study.txt",
+      "sha256": "9124145f9dded62273f7c48154c695d30873645f5c765ff9fb65184ee4df8cc3"
+    },
+    {
+      "path": "transcripts/2026-12-07/reviewed-diagram.jpg",
+      "sha256": "1eed81585218bbbbf6174fa6f1bbffc4dfae5bab92ae076e175c2b0a8156ae91"
+    },
+    {
+      "path": "transcripts/2026-12-07/whisper-raw.json",
+      "sha256": "91f99ed6475615f0ca3fd3c7d9d5fe2f46d807f79e7730faa620f7e556d0709f"
+    },
+    {
+      "path": "transcripts/2026-12-07/whisper-raw.srt",
+      "sha256": "f77927cf317a3a8b123f823ef50522e477300e99c9d0298f7e21192e23c06dfa"
     }
   ]
 }
