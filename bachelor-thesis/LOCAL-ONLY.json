@@ -10,6 +10,18 @@
       "sha256": "94b494d98a5199fbc6ab4d9af3bea78144925c5d84b4fd42f40d92c989ea2bb4"
     },
     {
+      "path": "audio/2026-12-23/01-announcement.ogg",
+      "sha256": "00a052af227c4fe21d3a98ec0e2244823dda9a5ea1795146e25a9911c45a1d47"
+    },
+    {
+      "path": "audio/2026-12-23/02-sto-warning.ogg",
+      "sha256": "ce498280e256b93509f34b1ca0faa3abd68082be810b84e51a7e205364647383"
+    },
+    {
+      "path": "audio/2026-12-23/03-template-and-topic-reply.ogg",
+      "sha256": "ac8e7e1b5417718c46bcedcf662db55497ee5b59fb0ec9978e46006dc86051b9"
+    },
+    {
       "path": "audio/3.ogg",
       "sha256": "1e4a99ba540d0bc19a3dbade3b45251f38bea79adfad5d84fdc357632205482c"
     },
@@ -760,6 +772,42 @@
     {
       "path": "transcripts/2.txt",
       "sha256": "b1da21eefbec8e2a50268882ea62fe1e94bb46a230255ff03662dce9b3f164a0"
+    },
+    {
+      "path": "transcripts/2026-12-23/01-announcement.json",
+      "sha256": "a04ddfffdd77c37d09e9a97b185e8ee96602f68229245092370a301855bce6f0"
+    },
+    {
+      "path": "transcripts/2026-12-23/01-announcement.srt",
+      "sha256": "3246d8ab36afd31599a528e0d514c66e7b8fe6135fb469556199dc7046d4ad77"
+    },
+    {
+      "path": "transcripts/2026-12-23/02-sto-warning.json",
+      "sha256": "d139335ef2ad9b94afab46de23edb044dd595214a3b44f3fb3d1e4fd5bd231e8"
+    },
+    {
+      "path": "transcripts/2026-12-23/02-sto-warning.srt",
+      "sha256": "7895637bc1e9b07e685b1605fedb154d5ee1b03cdcf2e6a08bde0b1ab503e359"
+    },
+    {
+      "path": "transcripts/2026-12-23/03-template-and-topic-reply.json",
+      "sha256": "8316f2e120ca242447ed83c5ea3654a5f8c5494d44f79ac6a2d4a98b86f72500"
+    },
+    {
+      "path": "transcripts/2026-12-23/03-template-and-topic-reply.srt",
+      "sha256": "c197a971c655cdffdb9700e6752790cc12c8827f0da77e94313d6f4dc7c04be5"
+    },
+    {
+      "path": "transcripts/2026-12-23/SOURCE.json",
+      "sha256": "a06ba1eab382130658a2c751e575208b52e8bd2d5724646be086d70e68313ea7"
+    },
+    {
+      "path": "transcripts/2026-12-23/TRANSCRIPT.md",
+      "sha256": "4c1ee5187478103dbb437f04bab4e3f5c85df6e8a5cc782cfe9044605ebc53cb"
+    },
+    {
+      "path": "transcripts/2026-12-23/chat-screenshot.png",
+      "sha256": "043e1567019b699519da870fbfb75c87ebcfd1680274dccba0cd36e046b1cca6"
     },
     {
       "path": "transcripts/3.json",
