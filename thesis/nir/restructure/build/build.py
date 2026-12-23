@@ -401,7 +401,7 @@ def front_document(entries: list[tuple[int, str, int]], assign_page: int) -> doc
     add_front_para(
         d,
         "Задания по практике для выполнения определенных видов работ, связанных с будущей "
-        "профессиональной деятельностью\n(сбор и анализ данных и материалов, проведение исследований)",
+        "профессиональной деятельностью \n(сбор и анализ данных и материалов, проведение исследований)",
         align=WD_ALIGN_PARAGRAPH.CENTER,
         size_pt=14,
         line_spacing=1.15,
@@ -997,19 +997,28 @@ def main() -> None:
     add_table_after_spacers(body)
     body.save(str(OUT / "body.docx"))
 
-    pages = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")) if len(sys.argv) > 1 else {}
+    pages_arg = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    pages = json.loads(pages_arg.read_text(encoding="utf-8")) if pages_arg and pages_arg.exists() else {}
     assign_page = pages.get(ASSIGNMENT_TOC_TITLE, 0)
     entries = [(lvl, t, pages.get(t, 0)) for lvl, t in toc_headings(body)]
+    if os.environ.get("STRICT_TOC") == "1":
+        zeros = [t for _, t, p in entries if not isinstance(p, int) or p <= 0]
+        if not isinstance(assign_page, int) or assign_page <= 0:
+            zeros.insert(0, ASSIGNMENT_TOC_TITLE)
+        if zeros:
+            raise SystemExit(f"Ошибка содержания: нулевые номера страниц для {len(zeros)} пунктов ({zeros[:5]})")
     (OUT / "headings.json").write_text(
         json.dumps(toc_headings(body), ensure_ascii=False, indent=1),
         encoding="utf-8",
     )
+    out_docx = Path(os.environ.get("OUT_DOCX", str(OUT / "report.docx")))
+    out_docx.parent.mkdir(parents=True, exist_ok=True)
     front = front_document(entries, assign_page)
     composer = Composer(front)
     composer.append(docx.Document(str(OUT / "body.docx")))
-    composer.save(str(OUT / "report.docx"))
-    shrink_media(OUT / "report.docx")
-    print("built", OUT / "report.docx")
+    composer.save(str(out_docx))
+    shrink_media(out_docx)
+    print("built", out_docx)
 
 
 if __name__ == "__main__":

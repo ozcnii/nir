@@ -29,7 +29,7 @@ for i, ls in enumerate(pages):
         if t.startswith("Продолжение таблицы") and k != 0:
             print(f"с. {i+1}: «{t}» не в начале страницы"); problems += 1
     if ls and "...." not in ls[-1][2] and (
-        re.match(r"^(\d+\.)+\d* [А-ЯЁ]|^[А-В]\.\d+(\.\d+)? [А-ЯЁ]|^Расчёт объёма ", ls[-1][2])
+        re.match(r"^\d+(\.\d+)+ [А-ЯЁ]|^[А-В]\.\d+(\.\d+)? [А-ЯЁ]|^Расчёт объёма ", ls[-1][2])
     ) and len(ls[-1][2]) < 90:
         print(f"с. {i+1}: заголовок внизу страницы: {ls[-1][2]}"); problems += 1
     imgs = doc[i + 1].get_image_info() if i + 1 < len(doc) else []
